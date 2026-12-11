@@ -1,0 +1,1852 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>太清元道真经注解 · 减息实操</title>
+<meta name="description" content="《太清元道真经注解》全文（经、注、白话三层）、三转意实操次第、日课计时与功过簿。唐佚名撰，合明子隐芝内秀注。零依赖静态站点。">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23A33A2B'/%3E%3Crect x='6.5' y='6.5' width='51' height='51' fill='none' stroke='%23F2EBDA' stroke-width='3'/%3E%3Ctext x='32' y='45' font-size='36' text-anchor='middle' fill='%23F2EBDA' font-family='serif'%3E元%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Serif+SC:wght@400;600;900&display=swap">
+<style>
+/* ===== 色板与字级 ===== */
+:root{
+  --paper:#E5E2D6;
+  --paper-2:#DCD8C9;
+  --paper-3:#F0EDE2;
+  --ink:#1B1C16;
+  --ink-2:#45463C;
+  --ink-3:#7C7B6C;
+  --rule:#C6C0AE;
+  --cin:#A33A2B;
+  --cin-deep:#7E2A20;
+  --gold:#8C6C36;
+  --serif:"Noto Serif SC","Songti SC","Source Han Serif SC",SimSun,serif;
+  --mono:"Consolas","SFMono-Regular",monospace;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{
+  margin:0;
+  background:
+    radial-gradient(1200px 600px at 18% -10%, rgba(255,252,243,.55), transparent 60%),
+    radial-gradient(900px 500px at 100% 100%, rgba(140,108,54,.10), transparent 65%),
+    var(--paper);
+  color:var(--ink);
+  font-family:var(--serif);
+  font-size:17px;
+  line-height:1.85;
+  letter-spacing:.01em;
+  text-rendering:optimizeLegibility;
+}
+a{color:inherit;text-decoration:none}
+::selection{background:var(--cin);color:#F4EDDE}
+.skip{position:absolute;left:-9999px}
+.skip:focus{left:12px;top:12px;z-index:99;background:var(--ink);color:var(--paper);padding:8px 14px}
+
+/* ===== 顶栏 ===== */
+.topbar{
+  position:sticky;top:0;z-index:40;
+  display:flex;align-items:center;gap:18px;
+  padding:10px clamp(16px,4vw,52px);
+  background:linear-gradient(180deg, rgba(229,226,214,.96), rgba(229,226,214,.86));
+  backdrop-filter:blur(6px);
+  border-bottom:1px solid var(--rule);
+}
+.brand{display:flex;align-items:center;gap:10px;flex:0 0 auto}
+.seal-logo{
+  width:30px;height:30px;flex:0 0 auto;
+  background:var(--cin);color:#F2EBDC;
+  display:grid;place-items:center;
+  font-size:12px;font-weight:600;line-height:1.05;
+  writing-mode:vertical-rl;letter-spacing:.06em;
+  box-shadow:inset 0 0 0 2px rgba(242,235,220,.35);
+}
+.brand-name{font-size:15px;font-weight:600;letter-spacing:.14em;white-space:nowrap}
+.nav{margin-left:auto;display:flex;gap:clamp(6px,1.6vw,22px);flex-wrap:wrap;justify-content:flex-end}
+.nav a{font-size:14px;color:var(--ink-2);padding:3px 1px;position:relative;white-space:nowrap}
+.nav a[aria-current="page"]{color:var(--ink);font-weight:600}
+.nav a[aria-current="page"]::after{content:"";position:absolute;left:0;right:0;bottom:-4px;height:2px;background:var(--cin)}
+.nav a:hover{color:var(--cin)}
+
+/* ===== 通用排版 ===== */
+.wrap{max-width:1120px;margin:0 auto;padding:0 clamp(16px,4vw,52px)}
+.eyebrow{font-size:12.5px;letter-spacing:.16em;color:var(--ink-3);display:flex;align-items:center;gap:10px;margin:0 0 14px}
+.eyebrow::before{content:"";width:26px;height:1px;background:var(--cin);flex:0 0 auto}
+h1,h2,h3,h4{margin:0;font-weight:900;letter-spacing:.02em;line-height:1.25}
+h1{font-size:clamp(30px,4.2vw,50px)}
+h2{font-size:clamp(22px,2.6vw,30px)}
+h3{font-size:19px;font-weight:600}
+p{margin:0 0 1em}
+.lead{font-size:19px;line-height:1.9;color:var(--ink-2);max-width:34em}
+.small{font-size:13.5px;line-height:1.8;color:var(--ink-3)}
+.quote{font-size:15.5px;line-height:1.95;color:var(--cin-deep);padding-left:14px;border-left:2px solid var(--cin)}
+.hr{height:1px;background:var(--rule);border:0;margin:clamp(34px,5vw,64px) 0}
+.btn{
+  all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:7px;
+  padding:9px 18px;border:1px solid var(--ink);font-size:15px;letter-spacing:.04em;
+  background:none;transition:.16s ease;
+}
+.btn:hover{background:var(--ink);color:var(--paper-3)}
+.btn.solid{background:var(--cin);border-color:var(--cin);color:#F2EBDC}
+.btn.solid:hover{background:var(--cin-deep);border-color:var(--cin-deep);color:#F2EBDC}
+.btn.ghost{border-color:var(--rule);color:var(--ink-2);padding:8px 16px;font-size:14px}
+.btn.ghost:hover{background:var(--ink);color:var(--paper-3);border-color:var(--ink)}
+.btn[disabled]{opacity:.4;cursor:not-allowed}
+.meta-link{all:unset;cursor:pointer;font-size:13px;color:var(--cin);letter-spacing:.04em;border-bottom:1px solid rgba(163,58,43,.45);padding-bottom:1px}
+.meta-link:hover{color:var(--cin-deep)}
+
+/* ===== 首页 hero ===== */
+.hero{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:clamp(24px,5vw,72px);align-items:start;padding:clamp(40px,7vw,86px) 0 clamp(26px,4vw,44px)}
+.hero-copy{max-width:34em}
+.hero-title{writing-mode:vertical-rl;text-orientation:upright;font-size:clamp(42px,7.2vw,92px);font-weight:900;line-height:1.06;letter-spacing:.08em;color:var(--ink)}
+.hero-title span{display:block}
+.hero-seal{writing-mode:vertical-rl;margin:14px 0 0 auto;width:2.6em;padding:.5em .18em;background:var(--cin);color:#F2EBDC;font-size:13px;line-height:1.15;letter-spacing:.12em;text-align:center}
+.hero-meta{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:26px;font-size:13px;color:var(--ink-3);letter-spacing:.04em}
+.entry-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--ink);border-bottom:1px solid var(--rule)}
+.entry{padding:22px clamp(10px,2vw,26px) 24px;border-right:1px solid var(--rule);display:flex;flex-direction:column;gap:6px;min-width:0;transition:background .18s ease;cursor:pointer}
+.entry:last-child{border-right:0}
+.entry:hover{background:var(--paper-3)}
+.entry b{font-size:19px;font-weight:600}
+.entry i{font-style:normal;font-size:13px;color:var(--ink-3);line-height:1.7}
+.entry .idx{font-size:12px;color:var(--cin);letter-spacing:.18em}
+
+/* ===== 章节印章墙 ===== */
+.sealwall{display:flex;flex-wrap:wrap;gap:clamp(8px,1.1vw,13px);margin:22px 0 6px}
+.sealwall a{
+  width:clamp(52px,6.2vw,66px);aspect-ratio:1/1;display:flex;flex-direction:column;
+  align-items:center;justify-content:center;gap:3px;position:relative;padding:4px 2px;
+  border:1px solid var(--rule);background:var(--paper-2);
+  font-size:17px;font-weight:600;color:var(--ink-2);transition:.16s ease;line-height:1.05;
+}
+.sealwall a:hover{background:var(--cin);color:#F2EBDC;border-color:var(--cin);transform:translateY(-2px)}
+.sealwall a small{font-size:8px;line-height:1;letter-spacing:.02em;color:var(--ink-3);white-space:nowrap;font-weight:400}
+.sealwall a:hover small{color:#F2EBDC}
+
+/* ===== 两栏内容块 ===== */
+.cols{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:clamp(24px,4vw,56px)}
+.point{border-top:1px solid var(--rule);padding:16px 0;display:grid;grid-template-columns:64px minmax(0,1fr);gap:12px}
+.point b{font-size:13px;letter-spacing:.14em;color:var(--cin);font-weight:600;padding-top:3px}
+.point div p{margin:0;font-size:16px;color:var(--ink-2)}
+
+/* ===== 时间轴 ===== */
+.tl{margin:8px 0 0;border-left:1px solid var(--rule);padding-left:clamp(16px,2.4vw,26px);display:grid;gap:20px}
+.tl-item{position:relative}
+.tl-item::before{content:"";position:absolute;left:calc(-1 * clamp(16px,2.4vw,26px) - 5px);top:9px;width:9px;height:9px;background:var(--paper);border:1px solid var(--cin);border-radius:50%}
+.tl-item b{font-size:13px;letter-spacing:.12em;color:var(--ink-3);display:block}
+.tl-item h4{font-size:17px;font-weight:600;margin:3px 0 4px}
+.tl-item p{font-size:15px;color:var(--ink-2);margin:0}
+
+/* ===== 视图切换 ===== */
+.view{display:none;animation:fade .25s ease both}
+.view.on{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.page-head{padding:clamp(34px,5vw,60px) 0 clamp(18px,2.6vw,28px)}
+.page-head h1{font-size:clamp(26px,3.6vw,40px)}
+
+/* ===== 原文页 ===== */
+.text-layout{display:grid;grid-template-columns:186px minmax(0,1fr);gap:clamp(20px,3vw,44px);align-items:start}
+#chapBody{min-width:0}
+.chap-nav{position:sticky;top:64px;display:grid;gap:2px}
+.chap-nav button{
+  all:unset;cursor:pointer;display:flex;gap:10px;align-items:baseline;
+  padding:7px 8px;font-size:14px;color:var(--ink-2);border-left:2px solid transparent;
+}
+.chap-nav button:hover{color:var(--cin)}
+.chap-nav button.on{color:var(--ink);font-weight:600;border-left-color:var(--cin);background:rgba(255,255,255,.35)}
+.chap-nav button em{font-style:normal;font-family:var(--mono);font-size:11px;color:var(--ink-3);min-width:1.6em}
+.chap-head{display:flex;align-items:flex-end;gap:18px;padding-bottom:14px;border-bottom:2px solid var(--ink)}
+.big-seal{
+  width:clamp(52px,6vw,66px);aspect-ratio:1/1;flex:0 0 auto;
+  background:var(--cin);color:#F2EBDC;display:grid;place-items:center;
+  font-size:clamp(20px,2.4vw,26px);font-weight:600;
+  box-shadow:inset 0 0 0 3px rgba(242,235,220,.4);
+}
+.chap-head h2{flex:1;min-width:0}
+.chap-head .src{font-size:12.5px;color:var(--ink-3);letter-spacing:.08em;white-space:nowrap}
+.seg{margin:clamp(26px,3.6vw,44px) 0 0;scroll-margin-top:80px}
+.seg-no{font-family:var(--mono);font-size:11px;color:var(--ink-3);letter-spacing:.1em;position:absolute;left:-3.2em;top:.55em}
+.seg-wrap{position:relative}
+.seg-text{
+  font-size:17.5px;line-height:2.15;color:var(--ink);padding:18px 20px 20px;
+  background-image:repeating-linear-gradient(90deg,transparent 0,transparent calc(2.6em - 1px),rgba(120,112,92,.085) calc(2.6em - 1px),rgba(120,112,92,.085) 2.6em);
+  border-left:3px solid rgba(163,58,43,.28);
+}
+.seg-text p{margin:0}
+.seg-text p + p{margin-top:.6em}
+.seg-zhu{
+  margin:12px 0 0;padding:10px 14px;font-size:14.5px;line-height:1.95;color:var(--ink-3);
+  background:rgba(255,255,255,.28);border:1px dashed rgba(198,192,174,.9);
+}
+.seg-zhu::before{content:"注";display:inline-block;margin-right:8px;font-size:11px;color:var(--gold);letter-spacing:.1em;border:1px solid rgba(140,108,54,.4);padding:0 4px;vertical-align:2px}
+.seg-gloss{margin:14px 0 0;padding:0 0 0 20px;color:var(--ink-2);font-size:16px;line-height:1.95;max-width:38em}
+.seg-gloss::before{content:"讲";display:inline-block;margin-right:7px;font-size:12px;color:var(--cin);font-weight:600;border-bottom:1px solid rgba(163,58,43,.35);vertical-align:2px}
+.seg-gloss b{color:var(--ink)}
+body.nozhu .seg-zhu{display:none}
+body.nozhu .seg-text{border-left-color:rgba(163,58,43,.5)}
+.text-tools{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:20px 0 0;font-size:12px;color:var(--ink-3);letter-spacing:.06em}
+.tt-label{opacity:.85}
+.tt-btn{font:inherit;font-size:12px;letter-spacing:.08em;padding:4px 11px;border:1px solid var(--rule);background:none;color:var(--ink-3);cursor:pointer}
+.tt-btn.on{background:var(--cin);color:#F2EBDC;border-color:var(--cin)}
+.tt-hint{opacity:.8}
+#chapBody.vert .seg-text{
+  writing-mode:vertical-rl;text-orientation:upright;width:100%;
+  height:calc(2.15em * 10 + 44px);padding:22px 18px;
+  overflow-x:auto;overflow-y:hidden;scrollbar-width:thin;
+  background-image:repeating-linear-gradient(90deg,transparent 0,transparent calc(2.15em - 1px),rgba(120,112,92,.085) calc(2.15em - 1px),rgba(120,112,92,.085) 2.15em);
+  border-left:0;border-right:3px solid rgba(163,58,43,.28);
+}
+#chapBody.vert .seg-text p{display:inline}
+#chapBody.vert .seg-gloss,
+#chapBody.vert .seg-zhu{writing-mode:horizontal-tb;text-orientation:mixed;width:100%;max-width:36em}
+#chapBody.vert .seg-no{left:8px;right:auto;top:6px}
+
+/* 检索 */
+.searchbar{display:flex;gap:8px;align-items:center;margin:18px 0 0;flex-wrap:wrap}
+.searchbar input{
+  font:inherit;font-size:14.5px;padding:7px 11px;border:1px solid var(--rule);
+  background:rgba(255,255,255,.5);color:var(--ink);width:min(320px,100%);
+}
+.searchbar input:focus{outline:2px solid rgba(163,58,43,.3);border-color:var(--cin)}
+.sr-list{display:grid;gap:0;margin-top:14px;border-top:1px solid var(--rule)}
+.sr-item{all:unset;cursor:pointer;display:block;padding:11px 2px;border-bottom:1px solid var(--rule)}
+.sr-item:hover{background:rgba(255,255,255,.35)}
+.sr-item .sr-meta{font-size:11.5px;color:var(--cin);letter-spacing:.1em;display:block;margin-bottom:2px}
+.sr-item .sr-txt{font-size:14.5px;color:var(--ink-2);line-height:1.7}
+.sr-item mark{background:rgba(163,58,43,.18);color:var(--cin-deep)}
+.sr-empty{font-size:14px;color:var(--ink-3);padding:14px 0}
+
+/* 章末盒 */
+.box{margin-top:clamp(26px,3.4vw,38px);border:1px solid var(--rule);background:rgba(255,255,255,.32)}
+.box-h{padding:10px 16px;border-bottom:1px solid var(--rule);font-size:12.5px;letter-spacing:.16em;color:var(--ink-3)}
+.box-b{padding:16px 18px 18px}
+.box-b ul{margin:0;padding-left:1.1em}
+.box-b li{margin:.3em 0;font-size:15.5px;color:var(--ink-2)}
+.act{margin-top:18px;display:flex;gap:12px;align-items:flex-start;background:rgba(163,58,43,.055);border-left:2px solid var(--cin);padding:12px 16px}
+.act b{font-size:12px;letter-spacing:.14em;color:var(--cin);flex:0 0 auto;padding-top:3px}
+.act p{margin:0;font-size:15.5px}
+.variant{margin-top:16px;font-size:13.5px;color:var(--ink-3);line-height:1.8}
+.variant b{color:var(--cin);font-weight:600;letter-spacing:.08em;margin-right:8px}
+.chap-foot{display:flex;justify-content:space-between;gap:12px;margin-top:34px;padding-top:14px;border-top:1px solid var(--rule)}
+.chap-foot button{all:unset;cursor:pointer;font-size:14px;color:var(--ink-2);padding:4px 0}
+.chap-foot button:hover{color:var(--cin)}
+.focus{outline:2px solid rgba(163,58,43,.45);outline-offset:6px;transition:outline-color .3s}
+
+/* ===== 实操页 ===== */
+.step{border-top:1px solid var(--rule);padding:22px 0;display:grid;grid-template-columns:76px minmax(0,1fr);gap:clamp(14px,2.4vw,26px)}
+.step .num{font-family:var(--mono);font-size:12px;color:var(--cin);letter-spacing:.14em;padding-top:6px}
+.step h3{margin:0 0 6px}
+.step .quoted{font-size:14.5px;color:var(--cin-deep);border-left:2px solid rgba(163,58,43,.35);padding-left:12px;margin:10px 0 0;line-height:1.9}
+.step .grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:12px}
+.step .card{background:rgba(255,255,255,.3);border:1px solid var(--rule);padding:12px 14px}
+.step .card b{font-size:12px;letter-spacing:.12em;color:var(--cin);display:block;margin-bottom:4px}
+.step .card p{margin:0;font-size:14.5px;line-height:1.85;color:var(--ink-2)}
+.step .card.bad b{color:var(--ink-3)}
+
+/* 三转意 */
+.turns{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(10px,1.6vw,18px);margin-top:20px}
+.turn{border:1px solid var(--rule);background:rgba(255,255,255,.3);padding:16px 16px 18px;position:relative}
+.turn.on{border-color:var(--cin);background:rgba(163,58,43,.06);box-shadow:inset 0 0 0 1px rgba(163,58,43,.25)}
+.turn .d{font-family:var(--mono);font-size:11.5px;color:var(--cin);letter-spacing:.12em}
+.turn h4{font-size:17px;margin:5px 0 8px}
+.turn p{font-size:14px;color:var(--ink-2);margin:0 0 8px;line-height:1.8}
+.turn .eff{font-size:13px;color:var(--gold);border-top:1px dashed var(--rule);padding-top:8px;line-height:1.75}
+.progress{margin-top:16px;border:1px solid var(--rule);padding:14px 16px;background:rgba(255,255,255,.28)}
+.progress .legend{display:flex;justify-content:space-between;font-size:11.5px;color:var(--ink-3);letter-spacing:.08em;margin-bottom:6px}
+.progress .track{height:10px;background:var(--paper-2);position:relative;border:1px solid var(--rule)}
+.progress .fill{position:absolute;inset:0 auto 0 0;background:var(--cin);opacity:.7}
+.progress .tick{position:absolute;top:-3px;bottom:-3px;width:1px;background:var(--ink-3)}
+.progress .row{display:flex;gap:12px;align-items:center;margin-top:12px;flex-wrap:wrap;font-size:13px;color:var(--ink-3)}
+.progress input[type=date]{font:inherit;font-size:13px;padding:5px 8px;border:1px solid var(--rule);background:rgba(255,255,255,.6);color:var(--ink)}
+.res{font-size:14px;color:var(--ink-2);margin-top:8px;line-height:1.8}
+.res b{color:var(--cin)}
+
+/* 息数换算 */
+.calc{border:1px solid var(--rule);background:rgba(255,255,255,.3);padding:16px 18px;margin-top:18px}
+.calc .row{display:flex;gap:12px;align-items:center;flex-wrap:wrap;font-size:14px;color:var(--ink-2)}
+.calc input[type=number]{font:inherit;font-size:15px;width:90px;padding:5px 9px;border:1px solid var(--rule);background:rgba(255,255,255,.65);color:var(--ink)}
+.calc output{display:block;margin-top:12px;font-size:15px;color:var(--ink);line-height:1.9}
+.calc output b{color:var(--cin);font-size:18px}
+
+/* 功过簿 */
+.tally{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;margin-top:14px}
+.tally button{
+  all:unset;cursor:pointer;border:1px solid var(--rule);background:rgba(255,255,255,.3);
+  padding:9px 11px;font-size:13.5px;color:var(--ink-2);display:flex;justify-content:space-between;gap:6px;
+}
+.tally button:hover{border-color:var(--cin);color:var(--cin)}
+.tally button i{font-style:normal;font-family:var(--mono);font-size:11.5px;color:var(--ink-3)}
+.tally-total{margin-top:16px;display:flex;gap:18px;align-items:baseline;flex-wrap:wrap;border-top:1px solid var(--ink);padding-top:12px}
+.tally-total b{font-family:var(--mono);font-size:26px;color:var(--cin)}
+.tally-log{margin-top:10px;font-size:12.5px;color:var(--ink-3);line-height:1.9;max-height:130px;overflow:auto}
+
+/* 减功表 */
+.rate-lead{display:block;font-size:13px;letter-spacing:.12em;color:var(--ink-3);margin-bottom:8px}
+.rate-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 28px;margin-top:4px;max-width:620px}
+.rate-grid .ri{display:flex;justify-content:space-between;gap:8px;font-size:15.5px;color:var(--ink-2);border-bottom:1px dotted var(--rule);padding:5px 0}
+.rate-grid em{font-style:normal;white-space:nowrap}
+.rate-grid b{color:var(--cin);font-weight:600;white-space:nowrap}
+
+/* ===== 图解 ===== */
+.flow{display:flex;flex-wrap:wrap;align-items:stretch;margin-top:16px}
+.flow .fn{border:1px solid var(--rule);background:rgba(255,255,255,.32);padding:12px 14px;min-width:120px;flex:1;min-width:130px}
+.flow .fn b{display:block;font-size:15px;margin-bottom:3px}
+.flow .fn span{font-size:12.5px;color:var(--ink-3);line-height:1.7}
+.flow .arr{display:grid;place-items:center;padding:0 10px;color:var(--cin);font-size:18px;flex:0 0 auto}
+.stair{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:18px;align-items:end;height:232px}
+.stair .st{border:1px solid var(--rule);background:rgba(255,255,255,.3);padding:13px 14px;display:flex;flex-direction:column}
+.stair .st:nth-child(1){height:52%}
+.stair .st:nth-child(2){height:76%}
+.stair .st:nth-child(3){height:100%}
+.stair .st .d{font-family:var(--mono);font-size:11px;color:var(--cin);letter-spacing:.1em}
+.stair .st h4{font-size:16px;margin:4px 0 6px}
+.stair .st p{margin:0;font-size:13.5px;color:var(--ink-2);line-height:1.7}
+.stair .st .eff{margin-top:auto;padding-top:7px;border-top:1px dashed var(--rule);font-size:12.5px;color:var(--gold)}
+.stair .st.on{border-color:var(--cin);background:rgba(163,58,43,.06);box-shadow:inset 0 0 0 1px rgba(163,58,43,.25)}
+.tri{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:16px}
+.tri .t{border:1px solid var(--rule);background:rgba(255,255,255,.3);padding:14px;text-align:center}
+.tri .t b{display:block;font-size:17px;margin-bottom:4px}
+.tri .t span{font-size:13px;color:var(--gold)}
+.dan-body{display:grid;grid-template-columns:190px minmax(0,1fr);gap:26px;align-items:center;margin-top:16px}
+.dan-body svg{width:100%;max-width:200px;display:block;margin:0 auto}
+.dan-list{display:grid;gap:10px}
+.dan-list .dn{display:grid;grid-template-columns:96px minmax(0,1fr);gap:10px;border-top:1px solid var(--rule);padding-top:9px}
+.dan-list .dn b{font-size:15px}
+.dan-list .dn p{margin:0;font-size:13.5px;color:var(--ink-2);line-height:1.7}
+.chain{display:grid;margin-top:16px;gap:0}
+.chain .cn{border:1px solid var(--rule);background:rgba(255,255,255,.3);padding:10px 14px;display:flex;gap:12px;align-items:baseline}
+.chain .cn b{min-width:118px;font-size:15px}
+.chain .cn span{font-size:13.5px;color:var(--ink-2)}
+.chain .cd{width:1px;height:13px;background:var(--rule);margin-left:26px}
+.chain.small .cn b{min-width:104px;font-size:13.5px}
+.chain.small .cn span{font-size:12.5px}
+.bars-h{margin-top:14px}
+.bars-h .br{display:grid;grid-template-columns:110px minmax(0,1fr) 108px;gap:10px;align-items:center;padding:4px 0;font-size:13.5px}
+.bars-h .track{height:14px;background:var(--paper-2);border:1px solid var(--rule)}
+.bars-h .fill{height:100%;background:var(--cin);opacity:.75}
+.bars-h .v{font-family:var(--mono);font-size:12px;color:var(--ink-3);text-align:right}
+.bars-h .br.ref .fill{background:var(--gold);opacity:.6}
+.bars-h .fill.base{background:var(--gold);opacity:.32}
+.tally-bars{margin-top:16px}
+
+/* ===== 日课 · 计时器 ===== */
+.timer-grid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(18px,3vw,40px);margin-top:clamp(22px,3vw,34px);align-items:start}
+.timer-card{border:1px solid var(--rule);background:rgba(255,255,255,.34);padding:clamp(16px,2.4vw,26px)}
+.clock{font-family:var(--mono);font-size:clamp(46px,8vw,68px);letter-spacing:.04em;line-height:1;color:var(--ink);font-variant-numeric:tabular-nums}
+.stage{font-size:13px;letter-spacing:.16em;color:var(--cin);margin:10px 0 0;min-height:1.6em}
+.seg-pick{display:flex;flex-wrap:wrap;gap:6px;margin:16px 0 0}
+.seg-pick button{all:unset;cursor:pointer;font-family:var(--mono);font-size:12.5px;padding:4px 9px;border:1px solid var(--rule);color:var(--ink-3)}
+.seg-pick button.on{background:var(--ink);color:var(--paper-3);border-color:var(--ink)}
+.timer-actions{display:flex;gap:10px;margin-top:18px;flex-wrap:wrap}
+.rings{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:18px}
+.stat{border-top:1px solid var(--ink);padding-top:8px}
+.stat b{display:block;font-family:var(--mono);font-size:22px;line-height:1.3;color:var(--ink)}
+.stat span{font-size:11.5px;letter-spacing:.1em;color:var(--ink-3)}
+.bars{display:grid;grid-template-columns:repeat(30,1fr);gap:3px;align-items:end;height:96px;margin-top:16px;border-bottom:1px solid var(--rule);padding-bottom:1px}
+.bars i{display:block;background:rgba(163,58,43,.55);min-height:1px}
+.bars i.empty{background:rgba(198,192,174,.55)}
+.bar-label{display:flex;justify-content:space-between;font-size:11px;color:var(--ink-3);margin-top:5px}
+.rec-list{margin-top:10px;font-size:12.5px;color:var(--ink-3);line-height:1.95;max-height:150px;overflow:auto}
+.log-tools{display:flex;gap:14px;margin-top:14px;flex-wrap:wrap}
+.mood{display:flex;gap:7px;flex-wrap:wrap;margin:6px 0 14px}
+.mood button{all:unset;cursor:pointer;font-size:13px;padding:5px 12px;border:1px solid var(--rule);color:var(--ink-2)}
+.mood button.on{background:var(--cin);color:#F2EBDC;border-color:var(--cin)}
+
+/* ===== 表 ===== */
+.tbl{width:100%;border-collapse:collapse;table-layout:fixed;margin-top:22px;font-size:15px}
+.tbl th,.tbl td{border-bottom:1px solid var(--rule);padding:11px 10px;text-align:left;vertical-align:top}
+.tbl th{font-size:12.5px;letter-spacing:.12em;color:var(--ink-3);font-weight:600;border-bottom:1px solid var(--ink)}
+.tbl td:first-child{font-weight:600;font-size:16px}
+.tbl td em{font-style:normal;font-family:var(--mono);font-size:11.5px;color:var(--ink-3)}
+
+/* ===== 疑难 ===== */
+.faq-item{border-bottom:1px solid var(--rule)}
+.faq-item summary{cursor:pointer;list-style:none;padding:15px 30px 15px 0;position:relative;font-size:17px;font-weight:600}
+.faq-item summary::-webkit-details-marker{display:none}
+.faq-item summary::after{content:"＋";position:absolute;right:6px;top:14px;color:var(--cin);font-size:17px}
+.faq-item[open] summary::after{content:"－"}
+.faq-item .ans{padding:0 0 18px;font-size:15.5px;color:var(--ink-2);line-height:1.95;max-width:40em}
+.faq-item .ans .chap-ref{font-size:12.5px;color:var(--cin);letter-spacing:.08em;display:inline-block;margin-top:8px}
+
+/* ===== 底本 ===== */
+.dl{display:grid;grid-template-columns:120px minmax(0,1fr);gap:8px 18px;font-size:15px;margin:18px 0 0}
+.dl dt{color:var(--ink-3);font-size:13px;letter-spacing:.1em;padding-top:2px}
+.dl dd{margin:0;color:var(--ink-2)}
+.errata{display:grid;gap:12px;margin-top:18px}
+.errata div{border-left:2px solid var(--rule);padding:2px 0 2px 14px;font-size:14.5px;line-height:1.9;color:var(--ink-2)}
+.errata b{color:var(--cin);font-weight:600}
+
+/* ===== 页脚 ===== */
+.site-foot{border-top:1px solid var(--rule);padding:clamp(30px,5vw,54px) 0 clamp(34px,5vw,58px);display:flex;flex-direction:column;align-items:center;gap:11px;text-align:center}
+.site-foot .seal-chengyi{width:46px;height:46px;background:var(--cin);color:#F2EBDC;display:grid;place-items:center;font-size:15px;font-weight:600;line-height:1.15;writing-mode:vertical-rl;letter-spacing:.1em;box-shadow:inset 0 0 0 2px rgba(242,235,220,.35)}
+.site-foot .foot-name{margin:0;font-size:12px;letter-spacing:.24em;color:var(--ink-2)}
+.site-foot .foot-note{margin:0;font-size:11.5px;letter-spacing:.04em;line-height:1.95;color:var(--ink-3);max-width:31em}
+.site-foot .foot-disc{margin:0;font-size:10.5px;letter-spacing:.06em;line-height:1.9;color:var(--ink-3);opacity:.85}
+
+/* ===== 移动端 ===== */
+@media (max-width:880px){
+  .hero{grid-template-columns:1fr;gap:26px}
+  .hero-title{writing-mode:horizontal-tb;font-size:clamp(28px,7vw,42px);letter-spacing:.14em}
+  .hero-title span{display:inline}
+  .hero-seal{writing-mode:horizontal-tb;width:auto;display:inline-block;margin:10px 0 0;padding:.35em .7em}
+  .site-foot .seal-chengyi{width:40px;height:40px;font-size:13px}
+  .entry-row{grid-template-columns:1fr}
+  .entry{border-right:0;border-bottom:1px solid var(--rule)}
+  .cols{grid-template-columns:1fr}
+  .text-layout{grid-template-columns:minmax(0,1fr)}
+  .chap-nav{position:static;display:flex;flex-wrap:wrap;overflow:visible;gap:4px 12px;padding-bottom:6px}
+  .chap-nav button{border-left:0;border-bottom:2px solid transparent;white-space:nowrap}
+  .chap-nav button.on{border-left:0;border-bottom-color:var(--cin)}
+  .seg-text{font-size:16.5px;padding:14px 14px 16px;background-image:none;border-left-width:2px}
+  .seg-no{position:static;display:block;margin-bottom:4px}
+  .step{grid-template-columns:1fr;gap:8px}
+  .step .num{padding-top:0}
+  .step .grid2{grid-template-columns:1fr}
+  .turns{grid-template-columns:1fr}
+  .timer-grid{grid-template-columns:1fr}
+  .rings{grid-template-columns:repeat(3,1fr)}
+  .dl{grid-template-columns:1fr;gap:2px 0}
+  .dl dt{margin-top:10px}
+  .rate-grid{grid-template-columns:1fr;max-width:none}
+  .tbl{font-size:13.5px}
+  .tbl td:first-child{font-size:14.5px}
+  .nav{gap:8px 12px;font-size:13px}
+  .sealwall a{width:56px;font-size:15px}
+  .brand-name{font-size:13.5px;letter-spacing:.08em}
+  .flow{flex-direction:column}
+  .flow .arr{padding:6px 0;transform:rotate(90deg)}
+  .stair{grid-template-columns:1fr;height:auto}
+  .stair .st{height:auto!important}
+  .tri{grid-template-columns:1fr}
+  .dan-body{grid-template-columns:1fr;gap:16px}
+  .bars-h .br{grid-template-columns:86px 1fr 96px;font-size:12.5px}
+}
+@media print{
+  .topbar,.nav,.text-tools,.timer-actions,.searchbar,.log-tools,.tally{display:none!important}
+  body{background:#fff}
+  .view{display:none!important}
+  .view.on{display:block!important}
+}
+
+/* ===== 开屏（每日首开一次） ===== */
+#splash{position:fixed;inset:0;z-index:120;display:flex;flex-direction:column;
+  align-items:center;justify-content:center;cursor:pointer;
+  -webkit-tap-highlight-color:transparent;
+  background:
+    radial-gradient(1200px 600px at 18% -10%, rgba(255,252,243,.55), transparent 60%),
+    radial-gradient(900px 500px at 100% 100%, rgba(140,108,54,.10), transparent 65%),
+    var(--paper);
+  padding:calc(24px + env(safe-area-inset-top)) 22px calc(24px + env(safe-area-inset-bottom));
+  animation:splashOut .5s ease-in 1.45s both}
+#splash.done{display:none}
+#splash .sline{font-family:var(--serif);color:var(--ink);
+  font-size:clamp(18px,5.6vw,30px);letter-spacing:.18em;line-height:2.05;text-align:center;
+  animation:splashIn .55s cubic-bezier(.2,.7,.2,1) both}
+#splash .sline em{font-style:normal;color:var(--cin)}
+#splash .sseal{margin-top:clamp(20px,4.2vw,30px);
+  width:clamp(44px,11vw,56px);height:clamp(44px,11vw,56px);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  background:var(--cin);color:#F2EBDC;border-radius:1.5px;
+  box-shadow:inset 0 0 0 1.5px rgba(242,235,220,.62),0 1px 0 rgba(0,0,0,.05);
+  font-size:clamp(15px,3.8vw,19px);font-weight:700;line-height:1.1;letter-spacing:0;
+  padding:.3em 0 .34em;animation:splashIn .6s ease-out .3s both}
+#splash .sseal b{display:block;font-weight:700;line-height:1.02}
+#splash .sseal b:last-child{margin-top:-.14em}
+@keyframes splashIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@keyframes splashOut{to{opacity:0;visibility:hidden}}
+@media (max-height:430px){#splash .sline{font-size:clamp(15px,4.4vw,22px)}#splash .sseal{width:38px;height:38px;font-size:14px;margin-top:12px}}
+@media (prefers-reduced-motion:reduce){
+  #splash .sline,#splash .sseal{animation:none}
+  #splash{animation:splashOut .4s linear 1.2s both}
+}
+@media print{#splash{display:none!important}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">跳到正文</a>
+<div id="splash" aria-hidden="true">
+  <div class="sline">从减息至无息<br><em>从无息至定</em></div>
+  <span class="sseal"><b>澄</b><b>一</b></span>
+</div>
+<header class="topbar">
+  <a class="brand" href="#/home" aria-label="回到首页"><span class="seal-logo">元道</span><span class="brand-name">太清元道真經注解</span></a>
+  <nav class="nav" id="nav"></nav>
+</header>
+<main id="main">
+<!-- ===== 视图：首页 ===== -->
+<section class="view" id="v-home" data-view="home">
+  <div class="wrap">
+    <div class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow">唐 · 佚名撰　合明子隐芝内秀注　三篇</p>
+        <h1 style="font-size:clamp(26px,3.4vw,38px);line-height:1.35;margin-bottom:18px">一本书只教一个动作：<br><span style="color:var(--cin)">把呼吸减到没有。</span></h1>
+        <p class="lead">它叫<strong>元道</strong>，不叫周天，也不叫存思。全经上中下三篇，上篇说它是什么，中篇说怎么减，下篇说你一犯戒就减几天功。没有符箓，没有神祇，没有丹房器物——只有一件事：让一昼一夜的一万五千息，一天比一天少。</p>
+        <div class="hero-meta">
+          <span>底本：正统道藏 · 洞神部玉诀类</span>
+          <span>经文＋注文＋白话三层</span>
+          <span>零依赖 · 本地可开</span>
+        </div>
+        <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:26px">
+          <a class="btn solid" href="#/text">读全文</a>
+          <a class="btn ghost" href="#/method">看怎么练</a>
+        </div>
+      </div>
+      <div>
+        <div class="hero-title"><span>太</span><span>清</span><span>元</span><span>道</span></div>
+        <div class="hero-seal">减息</div>
+      </div>
+    </div>
+
+    <div class="entry-row">
+      <a class="entry" href="#/text">
+        <span class="idx">01</span>
+        <b>读一篇</b>
+        <i>三篇全文，经、注、讲三层；可切竖排，可只留经文。</i>
+      </a>
+      <a class="entry" href="#/method">
+        <span class="idx">02</span>
+        <b>练三转</b>
+        <i>一慎三应：三个一百日，每一转都有可验的准头。</i>
+      </a>
+      <a class="entry" href="#/daily">
+        <span class="idx">03</span>
+        <b>记一笔</b>
+        <i>一坐计时、息状记录、功过簿；数据只留本机。</i>
+      </a>
+    </div>
+
+    <hr class="hr">
+
+    <div class="cols">
+      <div>
+        <p class="eyebrow">全书骨架</p>
+        <h2 style="margin-bottom:16px">“从减息至无息，从无息至定。”</h2>
+        <p>这十二个字是中篇的脊梁，也是全书唯一的方法论。它不说“炼精化炁”，不说“采药”，只说<strong>减</strong>——先把呼吸减到半，再减到没有，最后连“没有”也定住。</p>
+        <p>注文在这里说得更直接：“但降心湛寂而已矣。”心一沉静，息自己就减；不是你去压它。<strong>所以这部经的门槛不在腿上，在肯不肯一天一天往下减。</strong></p>
+        <p>它的性格也很特别：别的道要择山林、要师奉、有犯罚，它偏说自己“无诸师奉，故无罚”“可以尘世而成之”。换句话说，它不要求你出家，只要求你别停。</p>
+      </div>
+      <div>
+        <div class="point"><b>要做的</b><div><p>降心湛寂、以减息为候、慎其休止、住炁兼行炁。四件事，依三转意层层推进。</p></div></div>
+        <div class="point"><b>不要做的</b><div><p>鼓腮强咽、闭极口奔、急用求当、以鼻引口吐当养炁。注文逐条斥过，说前者是“求死之由”。</p></div></div>
+        <div class="point"><b>验证</b><div><p>不看光景，看三样：食量减了没有、饥渴寒暑还扰不扰你、三百日后遇事还退不退。</p></div></div>
+      </div>
+    </div>
+
+    <hr class="hr">
+
+    <p class="eyebrow">篇目</p>
+    <h2 style="margin-bottom:8px">三篇，加一段法与一篇赞</h2>
+    <p class="small" style="max-width:36em">释题冠首，中篇末附《住气兼行气法》，下篇末为赞。全经约五千字，注文约为经文的两倍。</p>
+    <div class="sealwall" id="homeSeals"></div>
+    <div class="flow">
+      <div class="fn"><b>上篇 · 释义</b><span>元道是什么；诸道次第；六不妄入、三不妄出</span></div>
+      <div class="arr">→</div>
+      <div class="fn"><b>中篇 · 修法</b><span>减息、无息、定；一慎三应；三转意</span></div>
+      <div class="arr">→</div>
+      <div class="fn"><b>下篇 · 戒慎报功</b><span>减功表；日常所损；功成之验</span></div>
+    </div>
+
+    <hr class="hr">
+
+    <div class="cols">
+      <div>
+        <p class="eyebrow">入门路径</p>
+        <h2 style="margin-bottom:18px">三百日，只守一条“别停”</h2>
+        <div class="tl">
+          <div class="tl-item"><b>第一转 · 一百日</b><h4>有事可止，无事可减</h4><p>只要求“闲下来就减一点”。这一转不承诺任何效验，唯一的变化是尘虑自灭。</p></div>
+          <div class="tl-item"><b>第二转 · 二百日</b><h4>忽忽自止</h4><p>不用你刻意，息自己就停一下。此时不食五谷、不嗜五味而“无大饥渴”，是中功成。</p></div>
+          <div class="tl-item"><b>第三转 · 三百日</b><h4>兀然自住</h4><p>元炁自己站住了。饥渴不至、寒暑不侵，谓之“大功成”。</p></div>
+          <div class="tl-item"><b>之后</b><h4>一年与五年</h4><p>原文算账：顷刻无舍者一年功成；日行二时者五年成。差别不在天资，在断不断。</p></div>
+        </div>
+      </div>
+      <div>
+        <p class="eyebrow">为什么值得读</p>
+        <h2 style="margin-bottom:16px">它把“修行”写成了一份减法清单</h2>
+        <p>同期的内丹书多在讲鼎炉、药物、火候，用一整套隐喻把身体说成一座作坊。这部经反过来：它承认别的路也能长生（“道有万法，俱得长生”），然后把自己的方法压到最低——<strong>少呼吸</strong>。</p>
+        <p>更少见的是下篇那张减功表：一大醉兼吐减一年功、一犯欲减三十日功、一忿减十日功。它把修行变成一本可以逐日核对的账，这在道经里几乎是孤例。</p>
+      </div>
+    </div>
+
+    <hr class="hr">
+
+    <div class="cols">
+      <div>
+        <p class="eyebrow">一件要提醒的事</p>
+        <h3 style="margin-bottom:10px">“无息”不是憋气</h3>
+        <p>全书最容易被读坏的地方就在这里。经文说“从减息至无息”，注文紧接着解释：“闭息之道至妙，寄意念神，冥然体道。”——是<strong>息细到极处自然断</strong>，不是把气闷住。</p>
+        <p>它还专门警告过反面：“闭极口奔，此是伤神之本”“鼓腮强咽，当为求死之由”。所以练到胸闷头胀，第一件事是松开，不是加劲。</p>
+      </div>
+      <div>
+        <p class="eyebrow">本站怎么用</p>
+        <h3 style="margin-bottom:10px">三层可拆着读</h3>
+        <p>经、注、讲三层同显，可按开关只留经文、可切竖排；段码可直达复制。讲解为本站所加，原文未明说处标“存疑”，详见“底本”页。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 视图：原文 ===== -->
+<section class="view" id="v-text" data-view="text">
+  <div class="wrap">
+    <div class="page-head">
+      <p class="eyebrow">全文 · 经注对照</p>
+      <h1>原文、注文与白话</h1>
+      <p class="lead" style="margin-top:12px">经文顶格，注文以虚线框另起，白话另标“讲”。注文是唐代注家的话，不是经的原话——两者常常不完全一致，这里不替它们弥合。</p>
+    </div>
+    <div class="text-tools">
+      <span class="tt-label">版式</span>
+      <button class="tt-btn on" id="btnHoriz" type="button">横排</button>
+      <button class="tt-btn" id="btnVert" type="button">竖排</button>
+      <span class="tt-label" style="margin-left:12px">内容</span>
+      <button class="tt-btn on" id="btnZhu" type="button">经＋注</button>
+      <button class="tt-btn" id="btnJing" type="button">只读经文</button>
+      <span class="tt-hint">竖排只竖经文，讲解仍横排</span>
+    </div>
+    <div class="searchbar">
+      <input id="qInput" type="search" placeholder="站内检索：减息、三转意、死籍、住炁……" aria-label="站内检索">
+      <button class="btn ghost" id="qClear" type="button">清空</button>
+    </div>
+
+    <div class="text-layout" style="margin-top:26px">
+      <aside class="chap-nav" id="chapNav" aria-label="篇目导航"></aside>
+      <div id="chapBody"></div>
+    </div>
+  </div>
+</section>
+<!-- ===== 视图：实操 ===== -->
+<section class="view" id="v-method" data-view="method">
+  <div class="wrap">
+    <div class="page-head">
+      <p class="eyebrow">实操 · 一慎三应</p>
+      <h1>减息：三个一百日</h1>
+      <p class="lead" style="margin-top:12px">别的道有三十六慎，这部经只有一条：<strong>慎其休止</strong>。一慎之下分三步，每步一百日。下面把它们拆成能照做的东西。</p>
+    </div>
+
+    <div class="step">
+      <div class="num">慎 01</div>
+      <div>
+        <h3>一慎：慎其休止</h3>
+        <p>全书的总戒律只有四个字。注文说得很白：“修道内守坚固，事无暂忘，故不可休止也。若慎而止，万无一失。”</p>
+        <p>反过来读：<strong>少坐不扣分，停坐才扣分</strong>。所以下面所有时长都是参考值，唯一的硬指标是今天有没有坐。</p>
+        <p class="quoted">“一慎者，慎其休止也。”（中篇）</p>
+        <p style="margin-top:14px">全书的路径压成一条链，从心到形，再回到根：</p>
+        <div class="flow">
+          <div class="fn"><b>降心湛寂</b><span>总纲：心先静下来</span></div><div class="arr">→</div>
+          <div class="fn"><b>减息</b><span>以减息为候</span></div><div class="arr">→</div>
+          <div class="fn"><b>无息</b><span>息细至尽，自然而断</span></div><div class="arr">→</div>
+          <div class="fn"><b>定</b><span>不取不舍，无为之定</span></div><div class="arr">→</div>
+          <div class="fn"><b>神全炁全形全</b><span>三者全，举形而仙</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="num">应 02</div>
+      <div>
+        <h3>三应：三转意，每转一百日</h3>
+        <p>“应”是效验的意思，不是任务。三转意不是你做满一百天就晋级，而是坐到那个份上，它自己会出现下面写的样子。下面三张卡片照原文列，右边标“验”的是原文许诺的效验。</p>
+
+        <div class="progress">
+          <div class="legend"><span>起修</span><span>100 日</span><span>200 日</span><span>300 日</span></div>
+          <div class="track" id="pTrack">
+            <div class="fill" id="pFill" style="width:0"></div>
+            <div class="tick" style="left:33.33%"></div>
+            <div class="tick" style="left:66.66%"></div>
+          </div>
+          <div class="row">
+            <label for="startDate">起修日</label>
+            <input type="date" id="startDate">
+            <button class="btn ghost" type="button" id="pReset">按今天算</button>
+          </div>
+          <div class="res" id="pRes"></div>
+          <p class="small" style="margin:10px 0 0">日期只按 100／200／300 日递推，不含闰月换算；原文说“每一转意一百日”，并未给历法口径。</p>
+        </div>
+        <div class="stair" aria-label="三转意阶梯">
+          <div class="st">
+            <div class="d">第一转 · 100 日</div>
+            <h4>有事可止，无事可减</h4>
+            <p>忙即止，闲即减；不追静，不求境。</p>
+            <div class="eff">验：尘虑自减，虚澹日增 · 小功成</div>
+          </div>
+          <div class="st">
+            <div class="d">第二转 · 200 日</div>
+            <h4>忽忽自止</h4>
+            <p>息自己停一下，不是你压出来的。</p>
+            <div class="eff">验：不食五谷，不嗜五味 · 中功成</div>
+          </div>
+          <div class="st">
+            <div class="d">第三转 · 300 日</div>
+            <h4>兀然自住</h4>
+            <p>元炁自己站住，饥渴寒暑皆不侵。</p>
+            <div class="eff">验：死籍永除，天地齐寿 · 大功成</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="num">坐 03</div>
+      <div>
+        <h3>一坐的程序</h3>
+        <p>下篇把一日的功课写得比中篇还具体，照抄如下，分五步：</p>
+        <div class="tl" style="margin-top:14px">
+          <div class="tl-item"><b>一 · 时</b><h4>五更初起</h4><p>“取五更初，起坐梳头。”五更约当凌晨三至五点。若住炁行气，则“鸡鸣前至寅时”。</p></div>
+          <div class="tl-item"><b>二 · 引</b><h4>梳头一百余过，随意导引</h4><p>“熟通一百余过，披头，随意导引，摩掣四肢。”先把身上弄松，再谈息。</p></div>
+          <div class="tl-item"><b>三 · 吐</b><h4>呵吐浊炁，微微然</h4><p>“呵吐浊炁，微微然待元炁调帖。”注意“微微然”三个字——吐也要轻。</p></div>
+          <div class="tl-item"><b>四 · 减</b><h4>无思虑，心湛寂至微</h4><p>“自然喘息微而其息自减。”这一步没有操作，只有等待：息是自己减的。</p></div>
+          <div class="tl-item"><b>五 · 收</b><h4>减至半息，再减至无息</h4><p>“减至半息增半寿，减至无息，元道之功成矣。”收功不必急起，先动指腕、搓手覆眼。</p></div>
+        </div>
+        <div class="grid2">
+          <div class="card"><b>做对的样子</b><p>呼吸越来越细，细到自己听不见；心里没有“我在减息”这件事。坐完人清爽，不畏风。</p></div>
+          <div class="card bad"><b>做错的样</b><p>数息数到紧张、憋住不吐、追求“无息”的境界；或一坐下就困，硬撑。前者伤神，后者是昏沉。</p></div>
+        </div>
+        <p class="quoted">“凡修，取五更初，起坐梳头，熟通一百余过，披头，随意导引，摩掣四肢，呵吐浊炁，微微然待元炁调帖，无思虑，心湛寂至微。”（下篇）</p>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="num">住 04</div>
+      <div>
+        <h3>住炁兼行炁法</h3>
+        <p>中篇末单列一法，说这是“倍速版”：调炁减息见效慢，住炁兼行炁则功倍。</p>
+        <div class="tl" style="margin-top:14px">
+          <div class="tl-item"><b>其一</b><h4>候神安和，久而宁帖</h4><p>先等心定下来，不是一坐下就住。</p></div>
+          <div class="tl-item"><b>其二</b><h4>因而住之，至极为一通</h4><p>“住”是息出尽时停住，不是吸满硬憋。原文：“须候常喘息，出了便住。”——呼尽才住。</p></div>
+          <div class="tl-item"><b>其三</b><h4>鸡鸣前至寅时，五七通</h4><p>“可行五七通，渐渐加至十通。”五到七遍，渐加到十遍，是上限不是起点。</p></div>
+          <div class="tl-item"><b>其四</b><h4>鼻进数息，至极有益无损</h4><p>初学“可以鼻进，数息便住”。注文补：须先净一室，择良友专数其息。</p></div>
+        </div>
+        <div class="grid2">
+          <div class="card"><b>验</b><p>“炁初时则觉遍身微热，此是元炁充满四肢，盈溢百窍。”微热为第一层应，不是发热出汗。</p></div>
+          <div class="card bad"><b>戒</b><p>“其慎者，吐引大奔。”最忌猛吐猛引；初学免不了，但要“慎之为妙”，不慎则内伤。</p></div>
+        </div>
+        <p class="quoted">“每住息之时，须候常喘息，出了便住，此名外炁不忤。”（住气兼行气法）</p>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="num">图 05</div>
+      <div>
+        <h3>三丹田与三全</h3>
+        <p>注文把“三”落到身体上：上泥丸、中赤城、下炁海。这是注补的框架，经文本身没有三丹田之名。</p>
+        <div class="dan-body">
+          <svg viewBox="0 0 180 300" role="img" aria-label="三丹田示意图">
+            <circle cx="90" cy="46" r="24" fill="none" stroke="#7C7B6C" stroke-width="1.5"/>
+            <path d="M50 88 Q90 74 130 88 L122 196 Q90 210 58 196 Z" fill="none" stroke="#7C7B6C" stroke-width="1.5"/>
+            <line x1="114" y1="46" x2="150" y2="46" stroke="#A33A2B" stroke-width="1"/>
+            <line x1="114" y1="120" x2="150" y2="120" stroke="#A33A2B" stroke-width="1"/>
+            <line x1="114" y1="170" x2="150" y2="170" stroke="#A33A2B" stroke-width="1"/>
+            <circle cx="90" cy="46" r="5" fill="#A33A2B"/>
+            <circle cx="90" cy="120" r="5" fill="#A33A2B"/>
+            <circle cx="90" cy="170" r="5" fill="#A33A2B"/>
+            <text x="154" y="50" font-size="11" fill="#1B1C16">泥丸</text>
+            <text x="154" y="124" font-size="11" fill="#1B1C16">赤城</text>
+            <text x="154" y="174" font-size="11" fill="#1B1C16">炁海</text>
+          </svg>
+          <div class="dan-list">
+            <div class="dn"><b>泥丸</b><p>上丹田，在头。注文三丹田之上位。</p></div>
+            <div class="dn"><b>赤城</b><p>中丹田，心宫。</p></div>
+            <div class="dn"><b>炁海</b><p>下丹田。</p></div>
+          </div>
+        </div>
+        <p style="margin-top:16px">功成之验是“三全”，各配一个定语，皆指向“少”：</p>
+        <div class="tri">
+          <div class="t"><b>神全</b><span>虚无</span></div>
+          <div class="t"><b>炁全</b><span>湛寂</span></div>
+          <div class="t"><b>形全</b><span>清静</span></div>
+        </div>
+        <p class="small" style="margin-top:10px">图示只表部位先后，不作穴位与解剖比例。</p>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="num">算 06</div>
+      <div>
+        <h3>一万五千息，是怎么算的</h3>
+        <p>注文给了一个可核的数：“为人一昼一夜有一万五千息。”折算下来每分钟约 10.4 息，即一息近六秒——这比常人平躺的呼吸慢得多，说明它记的是久坐入静后的息数，不是白天的息数。</p>
+        <div class="flow">
+          <div class="fn"><b>有息</b><span>息粗、可闻</span></div><div class="arr">→</div>
+          <div class="fn"><b>半息</b><span>息细，减半</span></div><div class="arr">→</div>
+          <div class="fn"><b>无息</b><span>息细至尽，自然而断</span></div><div class="arr">→</div>
+          <div class="fn"><b>定</b><span>不取不舍，无为之定</span></div>
+        </div>
+        <div class="calc">
+          <div class="row">
+            <label for="brMin">你静坐时每分钟呼吸</label>
+            <input type="number" id="brMin" value="10" min="1" max="40" step="0.5">
+            <span>次</span>
+            <button class="btn ghost" type="button" id="brGo">折算</button>
+          </div>
+          <output id="brOut"></output>
+        </div>
+        <p class="small" style="margin-top:10px">原文的“减半息，增半寿”是教门语，不是可验的算式——照字面把寿数加倍，谁也不敢担保。这里只算息数，不算寿数。</p>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="num">戒 07</div>
+      <div>
+        <h3>出偏与收手</h3>
+        <p>这部经过于简省，几乎不谈偏差，只留下几句硬话。合起来是四条：</p>
+        <div class="grid2">
+          <div class="card bad"><b>闭极口奔</b><p>“此是伤神之本。”憋到极点再猛吐，最伤。胸闷、头胀、眼前发黑，立刻松开、睁眼、缓走。</p></div>
+          <div class="card bad"><b>鼓腮强咽</b><p>“当为求死之由。”硬咽津、硬吞气，不是服气。</p></div>
+          <div class="card bad"><b>急用求当</b><p>注文说“若人急用求当，返克而无功”。求快即是排积不成。</p></div>
+          <div class="card bad"><b>阴魔自退</b><p>“至三百日后，犹有阴魔相恼，尸鬼动摇……往往自退，切宜守也。”旧时话语，今读作情绪反复期即可。</p></div>
+        </div>
+        <p class="small" style="margin-top:14px">本站不是医疗建议。有高血压、心律不齐、焦虑或精神科病史者，任何闭气类练习都请先问医生；练中不适即停，不必“坚持”。</p>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="num">表 08</div>
+      <div>
+        <h3>时间预算</h3>
+        <table class="tbl">
+          <thead><tr><th style="width:26%">阶段</th><th style="width:24%">一日之课</th><th>要点</th></tr></thead>
+          <tbody>
+            <tr><td>第一转</td><td>10–15 分</td><td>只做梳头导引与减息，有事即止，不设目标。</td></tr>
+            <tr><td>第二转</td><td>20–30 分</td><td>息能自止一两回即可，不追不助。</td></tr>
+            <tr><td>第三转</td><td>30–45 分</td><td>五更初起最宜；午后人事扰，易散。</td></tr>
+            <tr><td>住炁法</td><td>另加 5–10 通</td><td>鸡鸣前至寅时；呼尽而住，不通于十。</td></tr>
+            <tr><td>断与不断</td><td>—</td><td>宁短而不断，毋长而常断。</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 视图：日课 ===== -->
+<section class="view" id="v-daily" data-view="daily">
+  <div class="wrap">
+    <div class="page-head">
+      <p class="eyebrow">日课 · 今天这一坐</p>
+      <h1>先坐下，再谈减不减</h1>
+      <p class="lead" style="margin-top:12px">三段计时：前导、减息、收功。收功后只记两样——坐了多久、这一坐是什么状态。记录只存在这台机器的浏览器里，不上传。</p>
+    </div>
+
+    <div class="timer-grid">
+      <div class="timer-card">
+        <div class="clock" id="clock">00:00</div>
+        <p class="stage" id="stage">待坐 · 选一个时长</p>
+        <div class="seg-pick" id="pick"></div>
+        <div class="timer-actions">
+          <button class="btn solid" id="btnStart" type="button">开始</button>
+          <button class="btn ghost" id="btnStop" type="button" disabled>结束</button>
+        </div>
+        <div style="margin-top:22px">
+          <p class="small" style="margin-bottom:6px">这一坐主要是哪种状态？</p>
+          <div class="mood" id="mood">
+            <button type="button" data-m="散乱">散乱</button>
+            <button type="button" data-m="昏沉">昏沉</button>
+            <button type="button" data-m="清明">清明</button>
+          </div>
+          <div style="display:flex;gap:10px;flex-wrap:wrap">
+            <button class="btn ghost" id="btnSave" type="button" disabled>记一笔</button>
+            <span class="small" id="saveHint" style="align-self:center"></span>
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <div class="rings">
+          <div class="stat"><b id="stStreak">0</b><span>连续天数</span></div>
+          <div class="stat"><b id="stTotal">0</b><span>累计分钟</span></div>
+          <div class="stat"><b id="stToday">0</b><span>今日分钟</span></div>
+        </div>
+        <div class="rings" style="grid-template-columns:1fr 1fr">
+          <div class="stat"><b id="stCount">0</b><span>总坐次</span></div>
+          <div class="stat"><b id="stAvg">0</b><span>平均分钟</span></div>
+        </div>
+        <p class="small" style="margin-top:18px">近三十天</p>
+        <div class="bars" id="bars"></div>
+        <div class="bar-label"><span>30 天前</span><span>今天</span></div>
+        <div class="rec-list" id="recList"></div>
+        <div class="log-tools">
+          <button class="meta-link" id="btnExport" type="button">导出 JSON</button>
+          <button class="meta-link" id="btnWipe" type="button">清空记录</button>
+        </div>
+      </div>
+    </div>
+
+    <hr class="hr">
+
+    <div class="cols">
+      <div>
+        <p class="eyebrow">下篇 · 功过簿</p>
+        <h2 style="margin-bottom:12px">减功表：一犯，减几日</h2>
+        <p>这是全书最像账本的一段。原文不解释这些日子怎么算出来的，只给数。下面做成可以点的账：点一次记一笔，累计给你看——但请记住，它是<strong>自警的账，不是天曹的账</strong>。</p>
+        <div class="tally" id="tally"></div>
+        <div class="tally-total">
+          <span class="small">累计已减</span>
+          <b id="tallySum">0</b>
+          <span class="small">日功</span>
+          <button class="meta-link" id="tallyUndo" type="button" style="margin-left:auto">撤一条</button>
+          <button class="meta-link" id="tallyWipe" type="button">清空</button>
+        </div>
+        <div class="tally-log" id="tallyLog"></div>
+        <div class="tally-bars" id="tallyBars"></div>
+      </div>
+      <div>
+        <p class="eyebrow">怎么读这张表</p>
+        <h3 style="margin-bottom:10px">它扣的是“实功”</h3>
+        <p>注文说：“所言减者，损也。所减几日，并是减其实功。”——不是罚你，是从你已经攒下的日子里扣。</p>
+        <p>所以它真正的用处不是算总账，而是让人知道哪几件事最贵：一大醉兼吐，减一年；一小醉兼吐，减六十日；犯欲三十日；大嗔二十日。轻重自有次第，一望可知。</p>
+        <p class="small">“一大息，减二日功”——连呼吸粗了一下都记二日，这是提醒，不是苛政。照字面日日清算，人早就不堪；读它的口气，是叫你把大处守住。</p>
+      </div>
+    </div>
+  </div>
+</section>
+<!-- ===== 视图：术语 ===== -->
+<section class="view" id="v-terms" data-view="terms">
+  <div class="wrap">
+    <div class="page-head">
+      <p class="eyebrow">术语</p>
+      <h1>二十七个词，先分清经与注</h1>
+      <p class="lead" style="margin-top:12px">这本书的难处不在义理，而在两层话叠在一起：经说得极简，注说得极繁，注还常把内丹家的三丹田、三一之说加进去。下表标明每个词出自经还是注。</p>
+    </div>
+
+    <table class="tbl">
+      <thead><tr><th style="width:19%">词</th><th>在这本书里指什么</th><th style="width:15%">出处</th></tr></thead>
+      <tbody>
+        <tr><td>元道</td><td>太上老君之无上道；归根复本、合于自然者。注解“无上”为“穷高不测、为最上之宗”，是位次语，不是权柄语。</td><td>上篇 <em>经</em></td></tr>
+        <tr><td>元炁</td><td>自然之炁，“来自冥冥，降自虚无”。注明说它与鼻引口吐之气、咽气、行气都不是一回事。</td><td>上篇 <em>注</em></td></tr>
+        <tr><td>泥丸</td><td>上丹田，在头。与赤城、炁海合为三丹田。</td><td>上篇 <em>注</em></td></tr>
+        <tr><td>赤城</td><td>中丹田，心宫。注文用来对“上有泥丸、下有炁海”。</td><td>上篇 <em>注</em></td></tr>
+        <tr><td>炁海</td><td>下丹田。三丹田之名，经中未出，是注补的框架。</td><td>上篇 <em>注</em></td></tr>
+        <tr><td>三一</td><td>“三元凝而成三一，三一化而生三魂。”注的链条：三元→三一→三魂→万神，故泄炁即散神。</td><td>上篇 <em>注</em></td></tr>
+        <tr><td>黄庭道</td><td>与元道并举的另一系，有三十六慎；元道只一慎三应，故称更简。</td><td>上篇、中篇</td></tr>
+        <tr><td>减息</td><td>全书唯一功夫：“当以减息为候。”息是心静之后自己减的，不是压出来的。</td><td>中篇 <em>经</em></td></tr>
+        <tr><td>半息</td><td>昼夜一万五千息之半。“减半息，增半寿”——教门语，非可验算式。</td><td>中篇 <em>经·注</em></td></tr>
+        <tr><td>无息</td><td>减之至尽而自断，非闭气。注：“闭息之道至妙，寄意念神，冥然体道。”</td><td>中篇 <em>经</em></td></tr>
+        <tr><td>定</td><td>“不取不舍，是无为之定，非执定之定。”不是压住不动。</td><td>中篇 <em>经</em></td></tr>
+        <tr><td>三转意</td><td>三个一百日：有事可止／忽忽自止／兀然自住。转意者，心念自转，非人用力。</td><td>中篇 <em>经</em></td></tr>
+        <tr><td>一慎三应</td><td>元道总纲：一慎（慎休止）＋三应（三转意之验）。诸道应慎皆多，此道独少。</td><td>中篇 <em>经</em></td></tr>
+        <tr><td>功萌</td><td>初有萌动，未成。“有事止、无事减者，功萌也。”</td><td>中篇 <em>经</em></td></tr>
+        <tr><td>住炁</td><td>呼尽而住，至极为一通；鸡鸣前至寅时行五七通，渐加十通。</td><td>住气法 <em>经</em></td></tr>
+        <tr><td>行炁</td><td>与住炁并用之法；“行炁可以润肌肤，非常道也”——能润肤，不等于返本。</td><td>上篇、住气法</td></tr>
+        <tr><td>六贼</td><td>心妄生、目妄视、耳妄听、鼻妄香、口妄言、舌妄味；非六个敌人，是六项自动运行的功能。</td><td>中篇 <em>经</em></td></tr>
+        <tr><td>六根</td><td>本来虚静，因妄而浊；“六根浊而六情染，六情染而与真道远矣”。</td><td>中篇 <em>经·注</em></td></tr>
+        <tr><td>万神</td><td>“三魂变而都万神。”万神即元神所化，故炁不可妄出。</td><td>上篇 <em>注</em></td></tr>
+        <tr><td>五谷滓秽</td><td>修成后自然顿绝，谓之“秽浊尽出”。注引仙经：“子欲不死，腹中无滓。”</td><td>上篇 <em>经·注</em></td></tr>
+        <tr><td>死籍永除</td><td>第三转之验。注以“东斗注算、北斗落死”等语释之，是唐代天庭话语，取其“命不复由外定”之意。</td><td>中篇 <em>经·注</em></td></tr>
+        <tr><td>阴魔 · 尸鬼</td><td>功成后犹来相恼者。“至三百日后……往往自退，切宜守也。”今读作反复期。</td><td>中篇 <em>注</em></td></tr>
+        <tr><td>善发 · 惠发 · 通发</td><td>功成之后自然之发，非喜怒哀惧；“所用无不中”。</td><td>中篇 <em>经</em></td></tr>
+        <tr><td>太极无上真君</td><td>修成此道者之称；下篇末语。</td><td>下篇 <em>经</em></td></tr>
+        <tr><td>茅君九锡</td><td>报功之喻：得道者所受仪仗赏赐，如茅君受九锡。“为上道又百倍”。</td><td>下篇 <em>经</em></td></tr>
+        <tr><td>溟涬</td><td>赞中语，天地未分之貌；“溟涬之根”，谓元道为万有之始。</td><td>赞 <em>经</em></td></tr>
+        <tr><td>三十五分</td><td>赞云“三十五分，得一长存”。注未释，诸家说亦不一，本站存疑不臆解。</td><td>赞 <em>存疑</em></td></tr>
+      </tbody>
+    </table>
+    <p class="small" style="margin-top:16px">出处标“经”者为经文原话，标“注”者为合明子注文所增；两层混读，最易把唐人的内丹框架当成经文原意。</p>
+  </div>
+</section>
+
+<!-- ===== 视图：疑难 ===== -->
+<section class="view" id="v-faq" data-view="faq">
+  <div class="wrap">
+    <div class="page-head">
+      <p class="eyebrow">疑难</p>
+      <h1>十二条最常被问错的</h1>
+      <p class="lead" style="margin-top:12px">有些问题原书答过，只是散在三篇里；有些它没答，我就直说没答，不替它补。</p>
+    </div>
+
+    <details class="faq-item"><summary>“元道”和“黄庭道”是什么关系？</summary>
+      <div class="ans">并列的两系，元道更高一格。上篇开头就把它们摆在一张桌上比：“老君中道与黄庭上道比，诸道又次比之；元道有三，此经又其最上者。”所以元道不是黄庭道的别名，是它自认的上一层。两家的差别在戒律数目上最明显：黄庭道三十六慎，元道“总一慎三应”。<span class="chap-ref">上篇</span></div>
+    </details>
+
+    <details class="faq-item"><summary>为什么别的道要进山，这个不用？</summary>
+      <div class="ans">原文给的理由很实在：“诸道皆须择山处静……不然有损，唯此道可尘世成之。”注文补了一句关键：小道“易惑”“易败”，环境一乱就退；元道“理合重玄”，所以在市井里也不掉。这一条是全书立场的支点——它不要求你换一种生活，只要求你在现在的生活里减。<span class="chap-ref">上篇</span></div>
+    </details>
+
+    <details class="faq-item"><summary>减息是不是憋气？</summary>
+      <div class="ans">不是，而且原书明确反对。经说“从减息至无息”，注说“闭息之道至妙，寄意念神，冥然体道”——落点在“冥然”，不在“闭”。它骂得更狠的两句是“闭极口奔，此是伤神之本”“鼓腮强咽，当为求死之由”。判准很简单：<b>能不能松</b>。憋住的必紧，减下来的会松。<span class="chap-ref">上篇、中篇</span></div>
+    </details>
+
+    <details class="faq-item"><summary>“一万五千息”是怎么算出来的？</summary>
+      <div class="ans">注文给的数：“为人一昼一夜有一万五千息。”一万五千除以一四四〇分钟，约每分钟十点四息，一息近六秒。这个频率远低于常人清醒时的呼吸，接近久坐入静之后的状态。所以它记的不是“人一天该呼吸多少次”，而是“入静的人一天有多少息”——这个数就是你要往下减的本钱。<span class="chap-ref">中篇 注</span></div>
+    </details>
+
+    <details class="faq-item"><summary>“减半息，增半寿”是字面意思吗？</summary>
+      <div class="ans">当教门语看，别当算式。原文紧接着用“半息者……延命本寿外一半”来解释，语气是许诺，不是推导。同类说法在六朝唐宋道经里很常见，都是把“息”与“寿”作同构类比。可以信的是一件事：<b>息越细，身心越省</b>；至于省下来的能不能折算成阳寿，没人验过。<span class="chap-ref">中篇</span></div>
+    </details>
+
+    <details class="faq-item"><summary>每天什么时候坐？坐多久？</summary>
+      <div class="ans">原文只给了一个时间：五更初起（约凌晨三至五点），要行住炁法则“鸡鸣前至寅时”。没有给时长，因为它的指标是“减”，不是“坐满”。实务上取十到二十分钟起步即可，宁短而不断。原文自己算过账：“顷刻无舍者，一年功成；日行二时之功者，五年成。”——关键在“无舍”。<span class="chap-ref">下篇、住气法</span></div>
+    </details>
+
+    <details class="faq-item"><summary>犯欲减三十日、大醉减一年，真会这样扣吗？</summary>
+      <div class="ans">不会有人替你记这本账，但原文的意思不难懂：注说“所减几日，并是减其实功”——它扣的是你已经攒下的功夫，不是外加的惩罚。真正的信息在比例上：一大醉兼吐（一年）＞一小醉兼吐（六十日）＞犯欲（三十日）＞大嗔（二十日）＞一忿（十日）。它用数字告诉你，哪些事最伤。<span class="chap-ref">下篇</span></div>
+    </details>
+
+    <details class="faq-item"><summary>它和《太乙金华宗旨》有什么不同？</summary>
+      <div class="ans">同属内修，下手处相反。《太乙金华宗旨》从“目”入手——垂帘、系心缘中、回光；这部经从“息”入手——减息、住炁。前者的核心判准是“止观是否同时成立”，后者只有一个判准：<b>息减了没有</b>。共同点是都不讲搬运、不讲采药、不设神祇。真要连着读，先读这部（更简），再读《太乙》（更细）。<span class="chap-ref">全书</span></div>
+    </details>
+
+    <details class="faq-item"><summary>要不要通周天、转河车、采药？</summary>
+      <div class="ans">这部经从头到尾没有这些词。它的技术词汇只有四个：减息、无息、住炁、行炁；它的效验也只有身验（坚筋补髓、遍身微热、不食五谷）。所以凡是在身上搬运、引导、转圈的，都不是它的路子。这一点与许多流行丹法冲突，读时自己分辨。<span class="chap-ref">上篇、中篇</span></div>
+    </details>
+
+    <details class="faq-item"><summary>没有师承能修吗？</summary>
+      <div class="ans">这部经罕见地明说可以：“又诸道皆有师奉，皆云犯罚不一，唯此道无诸犯罚，故无师奉。”注引《内教经》“为无为，念不念，动不动”解释它为什么不设罚——因为它不假外求，也就没有可犯的仪轨。要警惕的是反向的：开口就要灌顶、收费传诀、不许你读原书的，先退开。<span class="chap-ref">上篇</span></div>
+    </details>
+
+    <details class="faq-item"><summary>“住炁”会不会伤身？</summary>
+      <div class="ans">会，如果做成了憋气。原文明写“须候常喘息，出了便住”——呼尽才住，不是吸满硬顶；又说“初可以鼻进，数息便住，至极有益无损”。它给出的安全边界是“微微然”“渐渐加至十通”。凡出现胸闷、头胀、心悸、眼前发黑，立刻松开，改回自然呼吸。有心血管或精神科病史者，先问医生。<span class="chap-ref">住气法</span></div>
+    </details>
+
+    <details class="faq-item"><summary>三百日之后呢？</summary>
+      <div class="ans">原文没说。三转意到三百日“大功成”，之后只讲报功（下篇）与传承，不再给新的次第。它甚至提醒“至三百日后，犹有阴魔相恼”，也就是说三百日不是终点，是开始守的阶段。再往后，书里就只有一句：慎其休止。<span class="chap-ref">中篇、下篇</span></div>
+    </details>
+  </div>
+</section>
+
+<!-- ===== 视图：底本 ===== -->
+<section class="view" id="v-about" data-view="about">
+  <div class="wrap">
+    <div class="page-head">
+      <p class="eyebrow">底本与校记</p>
+      <h1>这份文本是从哪来的</h1>
+      <p class="lead" style="margin-top:12px">本站正文录自《正统道藏》洞神部玉诀类所收《太上老君元道真经注解》，题“合明子隐芝内秀注”，一卷。因所注解者即《太清元道真经》，故亦称《太清元道真经注解》。</p>
+    </div>
+
+    <dl class="dl">
+      <dt>书名</dt><dd>太上老君元道真经注解（一名太清元道真经注解）</dd>
+      <dt>撰注</dt><dd>原题“合明子隐芝内秀 注”；隐芝内秀疑为晚唐道士。经文不著撰人，据序跋当出中唐</dd>
+      <dt>卷数</dt><dd>一卷，有经有注；经文分上、中、下三篇，中篇末附《住气兼行气法》，下篇末有赞</dd>
+      <dt>出处</dt><dd>《正统道藏》洞神部玉诀类“是”字号；涵芬楼本第 533 册，新文丰本第 28 册，三家本第 17 册；《道藏提要》编号 756；《中华道藏》第 23 册</dd>
+      <dt>参校本</dt><dd>《太清元道真经》三卷，白文，收《正统道藏》正一部“群”字号（涵芬楼本第 1055 册，提要编号 1411），简称白文经本</dd>
+      <dt>成书</dt><dd>注解本卷下题"大唐元和戊戌岁"，南统大君传孟谪仙，孟传王虚无；白文三卷本作"唐開元戊戌歲"，两本歧异，系年存疑。此系教内传承说，学界定为中唐道士所作</dd>
+      <dt>篇幅</dt><dd>经文约五千字，注文约为经文两倍；全篇约一万五千字</dd>
+      <dt>本站分工</dt><dd>经文顶格；注文入虚线框，标“注”；白话标“讲”，为本站所加，非原文</dd>
+    </dl>
+
+    <hr class="hr">
+
+    <p class="eyebrow">校记</p>
+    <h2 style="margin-bottom:8px">校记：已核定 · 句读 · 存疑待补</h2>
+    <p class="small" style="max-width:40em">分三档处理：影印或典出可证的直接定死；句读之异并列两读；证据不足的写明缺什么、暂从何字，不凭感觉补字。</p>
+
+    <p class="small" style="margin:14px 0 6px"><b>一、已核定（影印或典出可证，不再存疑）</b></p>
+    <div class="errata">
+      <div><b>序「久视」</b>　白文序影印作"久"，《老子》五十九章"長生久視之道"为成句，定为"久視"，无误。</div>
+      <div><b>中卷「老子曰」一句</b>　注解本卷中第十篇影印确有"老子曰：其智自悟，从无入有也"，非转录误植；白文本无此句，属版本异文，站点保留底本原文。</div>
+      <div><b>纪年「元和戊戌」</b>　注解本卷下影印作"大唐元和戊戌岁"，站点经文一致；白文三卷本作"唐開元戊戌歲"，属两本歧异，站点从注解本。序称"元和中"，与卷下相合。</div>
+      <div><b>上卷「难窥」</b>　影印作"窺"，站点正确；白文"亲"为异文。</div>
+      <div><b>减功表十七条</b>　逐条与注解本影印核对，天数、条目全合（详见下表）。</div>
+      <div><b>注「灵关」</b>　影印作"靈關"，站点"鼻有妄而失灵关"与底本一致，无误。</div>
+      <div><b>注「悟者」句（回改一字）</b>　影印作"悟者有无有用，而无无不无"；站点旧录末字"元"系讹字，据影印回改为"无"。</div>
+      <div><b>其余已核字</b>　"黄庭道有上中下也""名六根""祛涤诸想""元炁充而有微""圆兮张弓"，影印均与站点一致。注"一偶一奇之为乎"影印原作"之为乎"，文义不贯，仍从底本。</div>
+    </div>
+
+    <p class="small" style="margin:14px 0 6px"><b>二、句读之异（非文字讹误，并列两读，不改字）</b></p>
+    <div class="errata">
+      <div><b>八景句</b>　影印作"八月八景見和，真八神也"；站点读"八月八景见，和真八神也"。两读皆通，今从站点读法，另读附存。</div>
+    </div>
+
+    <p class="small" style="margin:14px 0 6px"><b>三、存疑待补（证据不足，注明所缺，暂从何字）</b></p>
+    <div class="errata">
+      <div><b>系年「元和／開元」</b>　两本歧异，属教内传承说，学界据此定中唐道士所作；具体年号存疑，不擅改系年。</div>
+    </div>
+
+    <p class="eyebrow" style="margin-top:28px">白文参校</p>
+    <h2 style="margin-bottom:8px">白文经本影印十五页对读</h2>
+    <p class="small" style="max-width:42em">以白文三卷本《太清元道真经》影印本（序一卷上三、卷中七、卷下四，凡十五页）逐条参校站点经文。站点经文录自注解本底本；两本措辞不同者仍从底本，仅录为版本异文。影印漫漶、证据不足者存疑，不凭感觉补字。</p>
+
+    <table class="tbl">
+      <colgroup><col style="width:22%"><col style="width:30%"><col style="width:30%"><col style="width:18%"></colgroup>
+      <thead><tr><th>减功条目</th><th>白文影印本</th><th>站点底本（注解本）</th><th>判定</th></tr></thead>
+      <tbody>
+        <tr><td>一小乏</td><td>减三十日，十五大息为一小乏（首字漫漶）</td><td>减二日功</td><td>底本天数已核，与注解本影印一致；白文异文附存</td></tr>
+        <tr><td>一大乏</td><td>减六十日，三十大息为一大乏</td><td>减三十日功</td><td>底本天数已核，与注解本影印一致；白文异文附存</td></tr>
+        <tr><td>一小醉</td><td>减五十日</td><td>一小醉兼吐，减六十日功</td><td>底本天数已核，与注解本影印一致；白文异文附存</td></tr>
+        <tr><td>一大醉</td><td>减百日</td><td>一大醉兼吐，减一年功</td><td>底本天数已核，与注解本影印一致；白文异文附存</td></tr>
+        <tr><td>一哀</td><td>减十日</td><td>一哀一惧各减七日功</td><td>底本天数已核，与注解本影印一致；白文异文附存</td></tr>
+        <tr><td>一犯欲</td><td>减五十日</td><td>减三十日功</td><td>底本天数已核，与注解本影印一致；白文异文附存</td></tr>
+        <tr><td>一劳一倦</td><td>皆减五日</td><td>各减二十日功</td><td>底本天数已核，与注解本影印一致；白文异文附存</td></tr>
+        <tr><td>一怒 / 一忿</td><td>一怒减三十日；一忿减十日</td><td>一忿减十日功</td><td>底本"忿"条已核；白文另立"怒"条，底本无之，附存</td></tr>
+      </tbody>
+    </table>
+
+    <div class="errata" style="margin-top:18px">
+      <div><b>主要异文（仍从底本）</b>　上卷"难窥／难亲"、"倏然自悟／翛然玄悟"；中卷"降心／归心"、"其息自减／其息渐减"、"复元归本／复元归根"；下卷"思虑烦多／思虑烦躁"。余详校勘对照表存档。</div>
+    </div>
+
+    <hr class="hr">
+
+    <div class="cols">
+      <div>
+        <p class="eyebrow">引用</p>
+        <h3 style="margin-bottom:10px">注文所引书目</h3>
+        <p>《道德经》《阴符经》《黄庭经》《中黄经》《内教经》《女仙经》《易》，及“仙经”“经曰”若干泛指。其中《中黄经》被引最多，报功与炼骨两段几乎全出此书。</p>
+        <p class="small">注家熟悉内丹，把三丹田、三一、元神元气等框架补进原本极简的经文。这既是它的价值，也是它最容易读歪的地方——读时留意哪句是经、哪句是注。</p>
+      </div>
+      <div>
+        <p class="eyebrow">说明</p>
+        <h3 style="margin-bottom:10px">版本与边界</h3>
+        <p>未收白文经本全文，未做繁体与朗读；本站不做医疗建议。注解本原卷影印已逐字复核，见上节校记。</p>
+        <p class="small">文本若有讹误，以《道藏》影印本为准。发现错处，欢迎指出——校书一事，最怕的是“凭感觉改字”。</p>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="site-foot">
+  <div class="seal-chengyi">澄一</div>
+  <p class="foot-name">澄一 · 五术汇宗 · 山卷</p>
+  <p class="foot-note">《太清元道真经注解》全文与实操 · 底本：《正统道藏》洞神部玉诀类<br>经文、注文、白话三层分立；讲解为本站所加，与原文不作混同</p>
+  <p class="foot-disc">仅供研读。修炼一事，量力而行；身体不适即止，有疾先问医。</p>
+</footer>
+<script>
+/* =========================================================
+   《太清元道真经注解》站点
+   经文 = j，注文 = z，白话 = g（本站所加）
+   ========================================================= */
+const CH = [
+  {key:'ti',  name:'释题',            short:'释题', seal:'题', src:'合明子隐芝内秀注'},
+  {key:'shang',name:'元道上篇',        short:'上篇', seal:'上', src:'释义'},
+  {key:'zhong',name:'元道中篇',        short:'中篇', seal:'中', src:'修法'},
+  {key:'zhu', name:'住气兼行气法',     short:'住气法', seal:'炁', src:'中篇附'},
+  {key:'xia', name:'元道下篇',        short:'下篇', seal:'下', src:'报功与戒慎'},
+  {key:'zan', name:'赞',              short:'赞', seal:'赞', src:'篇末'}
+];
+
+const SEG = [
+/* ---------- 释题 ---------- */
+{c:0,no:'题-01',
+ j:'释题曰：元者，本也，始也。道者，太上真一之道也。经者，径也，本始之真元。此经最妙，故曰真经。',
+ z:'',
+ g:'三个字逐个拆开：元是本、是始；道是太上真一之道；经是径，是回到本始真元的那条路。换句话说，这不是一部讲道理的书，是一张路线图——所以它后面几乎不谈玄，只谈怎么走。'},
+
+/* ---------- 上篇 ---------- */
+{c:1,no:'上-01',
+ j:'元道者，老君无上之道也。',
+ z:'无上者，为穷高不测，为最上之宗，故曰无上。',
+ g:'开篇第一句就给自己定位置。注把“无上”解成“穷高不测、为最上之宗”——是位次上的最高，不是权柄上的最高。这个区别很要紧：它不比谁的神通大，只说自己这条路最直。'},
+
+{c:1,no:'上-02',
+ j:'老君曰：其道有三，上中下也。黄庭道有上中下也。',
+ z:'此分三丹田，上中下也。故上有泥丸，中有赤城，下有炁海，故曰三也。仙经曰：一偶一奇之为乎，味不再尝，偶不再举。',
+ g:'注把“三”落到身体上：泥丸（头）、赤城（心宫）、炁海（下丹田）。注意这是<b>注</b>给的框架，经文本身没有出现“三丹田”三字——这一层内丹术语是唐人补进去的。'},
+
+{c:1,no:'上-03',
+ j:'诸道各有三，皆其次也。',
+ z:'言诸道者，不一之道。故法有多门，为炼丹而成，各相而举：或控鲤而升天，或乘龙而上汉，或祭醮而朝元，或咽气而长生，或即溯流而延命矣。仙经曰：道有万法，俱得长生；水有千源，尽朝东海，俱长生也。',
+ g:'这段注是全书气量最大的一句：“道有万法，俱得长生；水有千源，尽朝东海。”它承认别的路也到得了，只是把元道排在最上一格。作者并不靠贬低别家来立自己。'},
+
+{c:1,no:'上-04',
+ j:'老君中道与黄庭上道比之，道有此三经，其最上者，元道也。此道至高，虚无玄妙，澹泊无为，动合自然，故学者难窥焉。',
+ z:'最上者，为众经之首；妙者，为诸法之门。',
+ g:'“难窥”不是难学，是难遇。下面两句就说明了难在哪儿：一要有悟性，二要有不肯死的紧迫感。这两样都不是用功能换的。'},
+
+{c:1,no:'上-05',
+ j:'非上士高机倏然自悟者，不可学也。非惧于死、常举于生者，亦不可学也。',
+ z:'故学者宿著道缘，志同铁石者，阴功助佑，仙气合成，道成归天。弃非道之财如冤家，离妖冶之色若仇雠者，方可与道相合。',
+ g:'两重门槛：悟性与心志。注把心志说得更具体——弃非道之财、离妖冶之色。不是要你清贫，是要你别被两样东西牵着走；牵着了，减息减不下去。'},
+
+{c:1,no:'上-06',
+ j:'说诸中道多慕尚而行之，与此道难合，故久不降焉。',
+ z:'此者若弃真求假，虽得理而难成，是不合也。',
+ g:'“不降”是道不应人。方向对了、器不合，也白走。这句话对今天的读者仍然有效：不是所有“看起来更玄”的法门都适合你，元道要的是能守得住简的人。'},
+
+{c:1,no:'上-07',
+ j:'若高机上士，特然行之，则自得无量也。通易无量。',
+ z:'此者为世人劣量浅学，选择坚固好生恶死之人，故曰高机上士也。更无多难矣，出诸广也。',
+ g:'注把“无量”拆成三样：虚恬、通易、畅适。三样都是感受层面的，没有一样是神通。这是全书的一贯口径——它许诺的是“舒服地活得久”，不是“厉害”。'},
+
+{c:1,no:'上-08',
+ j:'又诸道皆有师奉，皆云犯罚不一，唯此道无诸犯罚，故无师奉。',
+ z:'《内教经》云：为无为，念不念，动不动。此三者真伪相参，使曲直相教，以名有犯罚也。',
+ g:'这条最特别，也最容易被误读成“不用师父”。它真正的意思是：这条路不靠仪轨成立，所以没有可犯的规矩，也就没有执罚的师。注引《内教经》三句，是说别的法门在“为与无为”“念与不念”之间分真伪，一分真伪就要立罚；元道不分，只问息减没减。'},
+
+{c:1,no:'上-09',
+ j:'若诸小道，须择山林处乃可行之。不然者有损也。',
+ z:'古高士混于尘寰，不可方可；中士隐于山林，方可不可。故元道与诸道，事有差别，法有捷门，亦无触犯而返损、禁诫异端、虚成疾患者——此元道理合重玄，故无诸损也。仙经曰：小道易惑，中人易败。老子曰：不见可欲，使心不乱也。',
+ g:'“易惑”“易败”四个字说尽了小道的毛病：环境一变就退。元道反过来，把“能在尘世里坐得住”当成自己的长处。这是它和绝大多数道经最不一样的地方。'},
+
+{c:1,no:'上-10',
+ j:'惟有此道，可以尘世而成之。',
+ z:'仙经曰：上道无为，损而非损；至理自然，病而不病。老子曰：和其光，同其尘，湛兮或存。故无损也。',
+ g:'一句立命的宣告。“和其光，同其尘”不是消极混世，是说不必靠着躲开世界才修得成。你在班上、在家里、在通勤路上，都能减息。'},
+
+{c:1,no:'上-11',
+ j:'鼻引口吐，可以去乎寒热，及可排积元炁。',
+ z:'老子曰：玄牝之门，此为生死之根，绵绵兮若存。能用此理，即可天长地久，寒暑难侵。故呵属其心，心无积毒，故无寒暑。排积者，从粗入妙，微而成之，道自降矣。若人急用求当，返克而无功，故曰排积也。元炁者，自然之炁，来自冥冥，降自虚无；悟者有无、有用，而无无不无，故曰元炁也。',
+ g:'从这里开始，经文把四种流行方法一个个降级。鼻引口吐只能去浮寒虚热，注还补一句“急用求当，返克而无功”——越急着见效，越把路堵住。'},
+
+{c:1,no:'上-12',
+ j:'闭炁可以救饥劣，通百关，治万病，非养炁复元也。咽炁可以救虚弱，非自然充满也。行炁可以润肌肤，非常道也。',
+ z:'故上士修真，妙中体妙，出入无为，专守一道，玄中悟玄，不失元道也。故仙经曰：鼓腮强咽，当为求死之由；闭极口奔，此是伤神之本。学道之人，切忌此也。人能得志者，元炁充而有微，肌肤润而光泽；云行雨施，万物滋也；炁充百脉，万神灵也。仙经曰：无一毛不通于炁，无一节不住于神。',
+ g:'闭气能治病、咽气能救饥、行气能润肤——统统承认有效，然后一句“非养炁复元也”把它们的地位划死：<b>能治病的，不等于能返本</b>。注里那两句骂得极重：“鼓腮强咽，当为求死之由；闭极口奔，此是伤神之本。”这是全书最该背下来的话。'},
+
+{c:1,no:'上-13',
+ j:'此道归根复本，合于自然，故曰元道。',
+ z:'老子曰：夫物芸芸，各复归其根。归根曰静，静曰复命。大凡运用，须明三一，其炁自充；若忘而有为，终当自悟，不能返朴归根，此是失元道之理也。',
+ g:'元道的定义句。注引老子“归根曰静，静曰复命”——静是手段，复命是目的。所以静坐不是终点，坐完还要回到“命”上：你这一天的活法有没有变。'},
+
+{c:1,no:'上-14',
+ j:'若修成者，坚筋补髓，固护五藏，清利泥丸，安静丹台。',
+ z:'人若达道，筋骨自变，返少还童。《中黄经》曰：肌肤霜白筋骨青，地府除籍天录名，坐察阴司役鬼神。得元炁精爽，恬淡自然，天地护卫，毒物不行，诸疾不生。《黄庭经》云：骨青筋赤体如霜，七窍去不祥，永得安也。',
+ g:'四句都是身验：筋、髓、五藏、泥丸。注意它没有许诺看见什么、听见什么，全部落在身体上。注引的两段经文听着玄，其实说的也是“身体变了”。'},
+
+{c:1,no:'上-15',
+ j:'六不妄入，三不妄出者，此道也。',
+ z:'大凡修道，切忌六欲。内关于心，浊乱于神；浊于心，滞于炁。六欲动，起六情；六情动，动而六根浊；六根浊而六情染；六情染而与真道远矣。三不出者，三丹田中三元正炁不可妄而施泄。为三丹田中有三元，三元凝而成三一，三一化而生三魂，三魂变而都万神。万神者，元道阳神也。故元神而成炁，炁结而成精，精化而为万神，故曰神。神者，炁也；炁者，精也；精者，道也；道者，物也。老子曰：恍恍惚惚，其中有物。物不可忘物。仙经曰：施炁于人，能生其人；留炁于身，能生其身。故不妄出也。《黄庭经》曰：若当决海百渎倾，叶去树枯失青青。故不得出也。',
+ g:'“六不妄入，三不妄出”是全书的守门句。注把链条铺开：三元→三一→三魂→万神，所以泄炁不只是“漏了点气”，是把神也散了。“道者，物也”这句最拗，注家自己也只在引老子“其中有物”来圆它——读到这里知道它在说什么就够了，不必强解。'},
+
+{c:1,no:'上-16',
+ j:'秽浊尽出，真炁倘佯，身腾太空，上为真人。自古登真者，皆因此道也。',
+ z:'秽浊出者，谓久久而行，方得大道，五谷滓秽自然顿绝也。仙经曰：子欲不死，腹中无滓。故曰尽出也。',
+ g:'“秽浊尽出”不是排泄，是注说的“五谷滓秽自然顿绝”——久行之后，身体不再靠五谷的渣滓运转。“久久而行”四个字是前提，前面所有的验相都挂在这四个字上。'},
+
+/* ---------- 中篇 ---------- */
+{c:2,no:'中-01',
+ j:'人者，万物之中至灵，与天地俱生于虚无之始，元炁结而成形。形既将立，则十天神降在人身中，化为神矣。',
+ z:'老子曰：积精聚炁，父母和合，阴阳交媾：始一月为胚，二月为胞，三月为胎，形兆分也，三魂降焉；四月四神卫，四神者，青龙、白虎、朱雀、玄武也；五月五藏安镇也；六月六律，名六根也；七月生七魄也；八月八景见，和真八神也，八景者，五藏、三丹田是也；九月安九宫，生九真，九宫者，在泥丸周匝上下是也；十月成形，十天神降，元道炁全，方得受生。故曰与虚无天地同生。老子曰：天地媾精，已生其人。',
+ g:'中篇从“人是什么”讲起。注把十月胎元一个月一个月拆开，是把“生”讲成一套程序：程序走完，人才成形。这段不是医学，是给后文铺一个前提——<b>你既是这样来的，就能按同一条路回去</b>。'},
+
+{c:2,no:'中-02',
+ j:'故能成其人矣。',
+ z:'为得元道而成形也。',
+ g:'五个字一句总结：成形本身就是元道的一次实现。所以返本不是外加的本事，是把已经发生过的事再做一遍。'},
+
+{c:2,no:'中-03',
+ j:'既与天地同生于虚无之始，合与天地齐寿。今且天地久长，即为人不能长久者，何也？曰：天地能长久者，盖为温静柔和，不移本性，常守虚寂，湛然不劳，而得自然之道，元真不散，故能久长也。',
+ z:'',
+ g:'天地的长寿秘诀只有四句：温静柔和、不移本性、常守虚寂、湛然不劳。这四句也是元道的性格写照——它不猛、不急、不用力。全书没有一个“冲”字。'},
+
+{c:2,no:'中-04',
+ j:'人不能长存者，缘生妄想，移于本性，不执自然，不守其根，自取其劳，常求自益，思虑不息，关机万端，故元炁随欲而消散，故不得长生也。',
+ z:'人不能与天地长久者：天无为而人有为，地无欲而人有欲；天常明而人自昧，地基敦而人自浮；天炁输而人炁滞，地伏泉而人有炁——此者与天地相返，自不守元道而体虚无，故不能同也。命延亿载者，为留炁身中，存其命也。',
+ g:'一句“常求自益”，把病根点透了：越想从修行里捞点什么，元炁散得越快。注的四组对照（无为／有为、无欲／有欲、常明／自昧、基敦／自浮）是在说——你和天地的差别不在能力，在方向。'},
+
+{c:2,no:'中-05',
+ j:'六根本来虚静，为人自生妄想，六贼所牵，终不得归根。因此六贼：心妄生，目妄视，耳妄听，鼻妄香，口妄言，舌妄味，终不能归根，故不可永存也。归根者，为复元炁之根本也。',
+ z:'凡为贼乱中和，失其本性：心有妄而神自乱，目有妄而外视，耳有妄而外听，鼻有妄而失灵关，言有妄而失真行，舌有妄而玉液不结。皆因妄牵，去道远矣。',
+ g:'六贼不是六个敌人，是六项本来正常、却会自动越界的功能。注意“本来虚静”四个字——它没说感官是坏的，是说它们被牵走了。所以对治不是关掉感官，是不跟着走。'},
+
+{c:2,no:'中-06',
+ j:'复元炁之道，别无他法，但降心湛寂而已矣。人常能虚心湛寂，则自然元炁复也。复元炁之法，当以减息为候。心神湛寂，其息自减。减半息，增半寿也。',
+ z:'半息者，为人一昼一夜有一万五千息。若能归根定住，不至出入者，延命本寿外一半。',
+ g:'全书的方法句就在这里，一共两层：<b>但降心湛寂</b>是总纲，<b>以减息为候</b>是下手处。“候”是征候，不是手段——心静了，息自己减；你拿息有没有减，来验心有没有静。这一句把整本书的因果摆正了，也是它最容易被读反的地方。'},
+
+{c:2,no:'中-07',
+ j:'从减息至无息，则复元归本矣，故可住世永劫而不坏也。',
+ z:'闭息之道至妙，寄意念神，冥然体道，道复归身，神复归根，玄关微出，久而成真也。经曰：凡人以有息为常，圣人以无息为常。《阴符经》曰：死者，生之根，为无息之道也。',
+ g:'“闭息之道至妙”这一句害过不少人。看清楚后面的四个字：<b>冥然体道</b>——落点在“冥然”，不在“闭”。是息细到极处自然断，不是把气闷住。前面上篇刚骂过“闭极口奔，此是伤神之本”，这里不会再教你相反的事。'},
+
+{c:2,no:'中-08',
+ j:'动而有息，静而无息。故无息者，自然之道也。修元道之士，常宜以无息为是，有息为非；无息为常，有息为妄。先以减息为事，则易而功多；若不以为事，则难而功少。但湛然养炁，则三灵欢然，神魂畅焉，则元炁不习而至矣。',
+ z:'老子曰：人能常清静，万神悉皆归。《黄庭经》曰：心意如致欣昌。此之谓也。',
+ g:'“常宜以无息为常”是方向，不是当下的要求。今天一次也减不下来，不算错；把它当成标准天天量自己，才是错。末句“不习而至”四个字说得好：不是练出来的，是养出来的。'},
+
+{c:2,no:'中-09',
+ j:'黄庭之道，有三十六慎，每一慎为应，至三十六应，乃为半功。诸道应慎皆多，惟元道总一慎三应则成功也。',
+ z:'故修道之士，积功而炼精炁为定。',
+ g:'三十六对三。作者用这个比例告诉你：不是元道更高明，是它更可执行。规矩越多，越容易在规矩上耗尽，反而一步没走。'},
+
+{c:2,no:'中-10',
+ j:'一慎者，慎其休止也。',
+ z:'故修道内守坚固，事无暂忘，故不可休止也。若慎而止，万无一失。',
+ g:'全书最短的一戒，也是唯一的一戒。翻成大白话：<b>不怕做得少，就怕停下来</b>。注的“万无一失”四个字，是给怕修错的人吃的定心丸——只要不断，就错不到哪儿去。'},
+
+{c:2,no:'中-11',
+ j:'三应者，三转意也，一转意一百日。第一应一百日，有事可止，无事可减，至此则尘虑自减。第二应二百日，忽忽自止，为第二转意，至则不食五谷，不嗜五味，无大饥渴，是中功成矣。',
+ z:'为次第而功积，相家有其月数。烦事俱不能兴动也。虚澹日增，此为第一应也，小功成矣。人至二百日后，小功成而中功满，永无饥渴。',
+ g:'第一转的要求低到近乎没有要求：“有事可止，无事可减。”——忙就停，闲就减一点。第二转的“忽忽自止”是息自己停一下，不是你做到的。注意它把“应”写成被动语态：三转意是<b>意自转</b>，不是人转意。'},
+
+{c:2,no:'中-12',
+ j:'第三转意者，三百日，元炁兀然自住，元道归根，饥渴不至，寒暑不侵，死籍永除，天地齐寿，通世为一周，此是大功成矣。',
+ z:'得道之后，地府除籍，上天录名，东斗注算，西斗注禄，北斗落死，南斗上生，字标仙录，永为真人矣，故曰死籍永除矣。位入真仙，出入华胥之国，弃贱人间，因此而升天。',
+ g:'第三转的验相全是“不”：饥渴不至、寒暑不侵、死籍永除。注用南斗北斗那套天庭文书来解释，是唐代的话语体系。读的时候取其意——<b>命不再由外头那本册子定</b>——不必把星斗当真。'},
+
+{c:2,no:'中-13',
+ j:'有事止、无事减者，功萌也。',
+ z:'此法但有事无事皆可减矣，则元炁渐复也。忽忽自止者，元炁将定也。兀然自止者，元炁已定也。定者，万物皆坏，惟此定身永不动矣。大君曰：从减息至无息，从无息至定。定者，不取不舍，是无为之定，非执定之定也。得此定者，阴阳自调，四时自离，元炁自满，众神自栖，惠通玄奥。',
+ g:'“功萌”这个词值得停一下：不是成功，是发芽。注把三个层次分得很清——渐复、将定、已定。接着一句最要紧：“不取不舍，是无为之定，非执定之定也。”<b>凡是“我在入定”的感觉，都已经不是它了。</b>'},
+
+{c:2,no:'中-14',
+ j:'老子曰：其智自悟，从无入有也。',
+ z:'故阴阳调则百病不生，四时离则寒暑不侵，元炁满则永无饥渴，众神栖则兵虎不害，惠通玄奥则万事不生，皆自然之道成矣。惠谓不出户知天下，不窥牖见天道。',
+ g:'注把前面几层验相排成一副对子：阴阳调、四时离、元炁满、众神栖、惠通玄奥。最后一句解释“惠”——不是神通，是“不出户知天下”，也就是不必出去找，心里自明。'},
+
+{c:2,no:'中-15',
+ j:'大君曰：人之思虑不一者，元炁皆销散，阴魄盛矣。惟此道功成，妄自灭也。',
+ z:'修道之人，至三百日后，犹有阴魔相恼，尸鬼动摇，忽自猖狂，转生情切，往往自退，切宜守也。',
+ g:'功成之后还有反复，这是全书最诚实的一段。注说得很直：三百日后“犹有阴魔相恼……往往自退”。旧时叫阴魔尸鬼，今天看就是情绪与旧习的回潮。它给的方子只有一个字：守。'},
+
+{c:2,no:'中-16',
+ j:'纵有所发，无不善也；所用，无不中也。故有善发、有惠发、通发，皆自然而然也，永无喜怒哀惧惊恶之发矣。',
+ z:'人志道，喜怒俱息，祸害不生，永得功行相承，妙自致矣。',
+ g:'功成之后不是没有动静，是动静都“中”。善发、惠发、通发——注意这些名字里没有一个是情绪。作者的意思是：到那个地步，反应还在，只是不再由喜怒驱动。'},
+
+{c:2,no:'中-17',
+ j:'大君曰：长生无他，神全、炁全、形全而已。神全虚无，炁全湛寂，形全清静。',
+ z:'元炁充积——充者满，积者结，众化成神明也——形永存矣。神炁皆全，故能举形而升仙矣。',
+ g:'三个“全”，各配一个定语：神全＝虚无，炁全＝湛寂，形全＝清静。三个词都指向“少”——少念、少动、少耗。所以“全”不是攒满，是没漏。'},
+
+/* ---------- 住气兼行气法 ---------- */
+{c:3,no:'住-01',
+ j:'诀曰：调炁减息，其功稍迟；若住炁兼行炁，其功倍也。住炁者，候神安和，久而宁帖，因而住之，至于极者为行通。每候鸡鸣前至寅时，可行五七通，渐渐加至十通；或作意渐增之，意炁俱定即定，恬自极。初可以鼻进，数息便住，至极有益无损，甚微妙也。',
+ z:'每住息之时，须候常喘息，出了便住，此名外炁不忤。亦须先净一室，择其良友专数其息，此要渐渐增多也。',
+ g:'这是“倍速版”，但它的顺序和大多数人想的相反：<b>先候神安和，再住炁</b>。心没定就住，是把气顶住。注补的操作细节很关键：“须候常喘息，出了便住”——呼尽才住，不是吸满。五到七遍，渐加十遍，是上限。'},
+
+{c:3,no:'住-02',
+ j:'如此行减息之道，功倍速成。',
+ z:'《阴符经》曰：绝利一源，用师十倍。',
+ g:'注引《阴符经》“绝利一源，用师十倍”。这句话在这里的意思是：把力气收到一处，效率才翻倍。减息与住炁不是两个法门，是同一条路上的两条腿。'},
+
+{c:3,no:'住-03',
+ j:'其慎者，吐引大奔。初修之士，故未免也，不得不慎；其奔吐宜慎之为妙。',
+ z:'不慎者，忽有内伤，心见反损也。仙经曰：出微微，入绵绵，明至理，自通玄。',
+ g:'最要慎的是“吐引大奔”——猛吐、猛引。初学免不了，但要慎。注给的口诀是“出微微，入绵绵”：出要细，入要长。六个字，把这条路上最容易做反的两件事都说了。'},
+
+{c:3,no:'住-04',
+ j:'大君曰：住炁可以通百关，除坚滞，治万病，导元炁。',
+ z:'修行人住炁，若园人灌畦，一满而水通百脉，众物皆滋也；一炁而灵变万神，三丹俱王。故言要在导乎元炁。',
+ g:'注的比喻很土但很准：像农人灌畦，水一满，沟渠自然都通。所以“通百关”不是拿意念去冲关，是炁足了它自己走。'},
+
+{c:3,no:'住-05',
+ j:'若百关通，则减息元炁随意自开，津路流注，元炁与津液所及之处，先化为髓，永不坏也。',
+ z:'《中黄经》曰：蒸筋曝骨达诸关，握固渐通开百窍。百窍关连总有神，由子躯除归我身。怡然得达自明真，自明之道永长存。故不坏矣。炁初时则觉遍身微热，此是元炁充满四肢，盈溢百窍，故曰在此应也。即须握固，运入三丹田；三丹田出，故流遍于身，通于百神，可使毛发踯躅，容貌光芒，颜如处女。仙经曰：无一毛不通于炁，无一节不住于神。此是炼骨法，久久集之，则金髓玉骨，长生仙矣。',
+ g:'“先化为髓”是本书对“易髓”的说法。第一层应很朴素：<b>遍身微热</b>。注特意点明这是“充满四肢、盈溢百窍”，不是发热出汗。若一坐就燥热汗出，那是用力过了，不是这个。'},
+
+{c:3,no:'住-06',
+ j:'大君曰：减息住炁，以无息为常，定炁为功。若犹减息，则功迟；若专住炁，则难得至于无息。若通百关，兼行炁减息，则元炁自然充盈，其功速倍而成矣。元炁全身，以不举不动为头，以不出不入为足是也。泯其万境，息此六情，普洗烦心，祛涤诸想。',
+ z:'',
+ g:'收束一句把两条路合成一条：只减息慢，只住炁到不了无息，两样并用才快。“以不举不动为头，以不出不入为足”——头和脚都不是动作，是“不动”。所以这一法练到最后，练的是不折腾。'},
+
+/* ---------- 下篇 ---------- */
+{c:4,no:'下-01',
+ j:'下篇无他法，皆言报功。经曰：但是首篇，不见其文，道成将举乃可见也。言其报功者，报修元道之功也。经曰：报功之事，皆是仙家灵变、神用之仪饰、驾驭之灵物、宫阙之异观、饮馔之珍羞、引从之童仆、赏玩之玄乐，以报修行之功矣。万代记录，如茅君九锡为上道，又百倍。学元道者，无辞勤矣。下篇首目约数十篇，所记者五篇，今以录之。',
+ z:'',
+ g:'下篇不教方法，只讲报功——修成之后得什么。作者老实承认：原本首篇有目无文，“道成将举乃可见”，他只录下五篇。这种“我见不到，就只抄见得到的”态度，比许多道经诚实。'},
+
+{c:4,no:'下-02',
+ j:'《中黄经》曰：人得道之后，升身于寥天之上，驭以九霄之仪仗也。天尊所赐者：十方彩女各执旌麾，百龙引驾，玉童相随；前有龙幡，后有虎旗，羽服飘飘，八风齐吹；八鸾而后鸣成歌，九凤而前唱成曲；项戴七曜玲珑之冠，足著五色卷云之履，裙拖蝉带之裙，帔搭离罗之帔，佩于金虎之印，上朝太清仙帝者。帝者，金阙玄元老君。',
+ z:'',
+ g:'整段都是仪仗与衣冠，是唐代道教对“成仙”的想象：一场盛大的列队入朝。它不给你任何可练的东西，只给一个图景。读时可当文学看，不必当许诺。'},
+
+{c:4,no:'下-03',
+ j:'功报一，志报二，不退报三，不怠报四，不须舍报五，元道报别录。大君者，是南斗之中长生大君也。此五者不舍，则元道功无不成矣。',
+ z:'',
+ g:'五报排下来，前两个是“功”“志”，后三个全是“不退”“不怠”“不舍”——三比二。作者的重心一目了然：<b>能成的人不是因为厉害，是因为没走。</b>'},
+
+{c:4,no:'下-04',
+ j:'所慎休止：若不休止，万不错矣。尘世之事或难行之，时有休止，休止之中不可不慎，今录戒慎于后，为慎休之者言矣。',
+ z:'',
+ g:'这里承认了一个现实：尘世里总有时候不得不停。停了不算破戒，但停的时候要慎——所以下面这张表，是给“不得不停的人”准备的清单，不是给懒人准备的罚单。'},
+
+{c:4,no:'下-05',
+ j:'<span class="rate-lead">减功表（原文）</span><span class="rate-grid"><span class="ri"><em>一大息</em><b>减二日功</b></span><span class="ri"><em>一小乏</em><b>减二日功</b></span><span class="ri"><em>一大乏</em><b>减三十日功</b></span><span class="ri"><em>一小醉兼吐</em><b>减六十日功</b></span><span class="ri"><em>一大醉兼吐</em><b>减一年功</b></span><span class="ri"><em>一犯欲</em><b>减三十日功</b></span><span class="ri"><em>一大嗔</em><b>减二十日功</b></span><span class="ri"><em>一哀一惧</em><b>各减七日功</b></span><span class="ri"><em>一饱一饥</em><b>各减五日功</b></span><span class="ri"><em>一惊</em><b>减十日功</b></span><span class="ri"><em>一劳一倦</em><b>各减二十日功</b></span><span class="ri"><em>一烦一燥</em><b>各减五日功</b></span><span class="ri"><em>一忿</em><b>减十日功</b></span></span>',
+ z:'',
+ g:'这是全书最像账本的一段。轻重次序值得看：一大醉兼吐（一年）最贵，一小醉兼吐（六十日）次之，犯欲（三十日）又次之，然后是大乏、大嗔。它用数字告诉你哪几件事最伤——不是道德排序，是损耗排序。'},
+
+{c:4,no:'下-06',
+ j:'凡饮食触犯，寒暑过差，风湿所及，起居失节，言语散杂，思虑烦多，此皆减损元炁。',
+ z:'老子曰：多言数穷，不如守中。仙经曰：闭言之人，与道合真。又防泄天机。《易》曰：慎言语，节饮食，内守冲和，恐失其道也。经云：与人争曲直，阴功减算寿。',
+ g:'这一段列的六样，全是日常：吃错、受寒、住潮、作息乱、话说多、想太多。没有一样是“罪”，全是耗。作者的意思很清楚：<b>元炁不是被大事打散的，是被日常漏掉的。</b>'},
+
+{c:4,no:'下-07',
+ j:'随所犯轻重，度所减多少，随日而补之，不可懈怠。所言减者，损也；所减几日，并是减其实功。修元道之士，深宜慎之。元炁难积而易散，关节易闭而难通。住炁固不可绝，其所减尤宜精至。',
+ z:'',
+ g:'“所减几日，并是减其实功”——扣的是你已经攒下的，不是外加的罚。紧接着两句是全篇最实在的话：“元炁难积而易散，关节易闭而难通。”难与易摆在一起，人就知道该省哪儿。'},
+
+{c:4,no:'下-08',
+ j:'凡修，取五更初，起坐梳头，熟通一百余过，披头随意导引，摩掣四肢，呵吐浊炁，微微然待元炁调帖，无思虑，心湛寂至微，自然喘息微而其息自减，减至半息增半寿，减至无息，元道之功成矣。古之真人勤而行之，顷刻无舍者，一年功成矣；若是日行二时之功者，五年成矣。修成此道者，乃为太极无上真君。',
+ z:'',
+ g:'这是全书唯一一份“一日功课表”，五个动作连着走：梳头百过、随意导引、摩掣四肢、呵吐浊炁、待其自减。注意第四步之后就没有操作了——“自然喘息微而其息自减”，剩下的只是等。末尾算账：顷刻不舍者一年，日行二时者五年。'},
+
+{c:4,no:'下-09',
+ j:'此经从古至今，太上传十九人，皆各登仙，升居太极，其经不留于世。自大唐元和戊戌岁，南统大君因传孟谪仙，孟谪仙转传于世。至虚至妙，遇而秘之，非人莫传，传之则殃及玄远。',
+ z:'',
+ g:'传承谱系：太上传十九人，不留于世；唐元和戊戌（818）南统大君传孟谪仙，孟再传于世。前一句是教内神话，后一句是可考的成书线索——学界据此把这部经定在中唐。'},
+
+/* ---------- 赞 ---------- */
+{c:5,no:'赞-01',
+ j:'有元道兮，虚无之祖，溟涬之根，万经之首，三一之门。说大魁廓，旨细微尘；杳兮得信，寂兮通神；产其有象，斗宿星辰；论其炁也，永骨灵根。唯我元道，不澄自皦，浊之不浑，无无之教。至定归根，元刚发泄；夫物芸芸，三十五分，得一长存。惟我元道，独处为尊。无象之象，无始之魂，轮转日月，包裹乾坤。圆兮张弓，敦兮复淳；性善利物，养乎群民；过贪者损，不足者均。自然非有，本合乎人。',
+ z:'',
+ g:'全篇压成一段韵语：先说它是万有之根，再说它不靠澄清而自清（“不澄自皦，浊之不浑”），最后落到“过贪者损，不足者均”——像天道一样，多的削、少的补。只有“三十五分，得一长存”一句，注未释、诸家说亦不一，本站存疑不臆解。'}
+];
+
+/* =========================================================
+   基础工具
+   ========================================================= */
+const $ = (s,r=document)=>r.querySelector(s);
+const $$ = (s,r=document)=>Array.from(r.querySelectorAll(s));
+const esc = s => String(s).replace(/[&<>]/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+const store = {
+  get(k,d){ try{ const v=localStorage.getItem(k); return v?JSON.parse(v):d; }catch(e){ return d; } },
+  set(k,v){ try{ localStorage.setItem(k, JSON.stringify(v)); }catch(e){} },
+  del(k){ try{ localStorage.removeItem(k); }catch(e){} }
+};
+const KEY = {log:'tydzy.log.v1', tally:'tydzy.tally.v1', pref:'tydzy.pref.v1', start:'tydzy.start.v1'};
+const pad = n => String(n).padStart(2,'0');
+const ymd = d => d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+const todayStr = () => ymd(new Date());
+
+/* =========================================================
+   路由
+   ========================================================= */
+const VIEWS = ['home','text','method','daily','terms','faq','about'];
+const NAV = [['home','首页'],['text','读经'],['method','实操'],['daily','日课'],['terms','术语'],['faq','疑难'],['about','底本']];
+
+function renderNav(){
+  $('#nav').innerHTML = NAV.map(([k,n])=>`<a href="#/${k}" data-nav="${k}">${n}</a>`).join('');
+}
+function setView(v){
+  if(!VIEWS.includes(v)) v='home';
+  $$('.view').forEach(el=>el.classList.toggle('on', el.dataset.view===v));
+  $$('#nav a').forEach(a=>a.removeAttribute('aria-current'));
+  const a = $('#nav a[data-nav="'+v+'"]'); if(a) a.setAttribute('aria-current','page');
+  const de = document.documentElement;
+  const prev = de.style.scrollBehavior;
+  de.style.scrollBehavior = 'auto';
+  window.scrollTo(0,0);
+  de.style.scrollBehavior = prev;
+}
+function parseRoute(){
+  const raw = location.hash.replace(/^#\/?/,'');
+  const [path, qs] = raw.split('?');
+  const v = path.split('/')[0] || 'home';
+  const params = new URLSearchParams(qs||'');
+  return {v, params, seg: path.split('/')[1] || ''};
+}
+window.addEventListener('hashchange', route);
+function route(){
+  const {v, params, seg} = parseRoute();
+  setView(v);
+  if(v==='text'){
+    const c = params.get('c');
+    if(c!==null && SEG.some(s=>s.c===+c)) cur.ch = +c;
+    renderText();
+    const go = params.get('s') || seg;
+    if(go) focusSeg(decodeURIComponent(go));
+  }
+}
+
+/* =========================================================
+   首页篇目印章墙
+   ========================================================= */
+function renderHomeSeals(){
+  $('#homeSeals').innerHTML = CH.map((ch,i)=>
+    `<a href="#/text?c=${i}" title="${ch.name}"><span>${ch.seal}</span><small>${ch.short||ch.name}</small></a>`
+  ).join('');
+}
+
+/* =========================================================
+   读经页
+   ========================================================= */
+const cur = {ch:1};
+const pref = store.get(KEY.pref,{vert:false,zhu:true});
+
+function segHTML(s){
+  return `<article class="seg" id="seg-${s.no}" data-no="${s.no}">
+    <div class="seg-wrap">
+      <span class="seg-no">${s.no}</span>
+      <div class="seg-text"><p>${s.j}</p></div>
+      ${s.z?`<div class="seg-zhu">${s.z}</div>`:''}
+      ${s.g?`<div class="seg-gloss">${s.g}</div>`:''}
+    </div>
+  </article>`;
+}
+
+function chapEnd(c){
+  const ends = {
+    0:{pts:['“元”是本始，“经”是路——先立名，再谈法。','这部经不靠神通立信，靠的是“减得下来”这一个可验的事实。'],act:'读完这一段，只需记住一个判断：它把“经”解成“路径”。凡不能落到脚下走的，都不是它要说的话。'},
+    1:{pts:['元道自认在诸道之上，但承认“道有万法，俱得长生”。','四种流行行气法都被降级：能治病，不等于能返本。','“六不妄入，三不妄出”——泄炁即散神。'],act:'今日只做一件事：把“鼓腮强咽，当为求死之由”这句话抄一遍。上篇最该背下来的是它。'},
+    2:{pts:['方法只有两层：降心湛寂（总纲）、以减息为候（下手）。','一慎三应：怕的不是做得少，是停下来。','三转意各一百日，验相全是“不”字。'],act:'今晚坐下时，不设时长，只数一次：坐到心里静下来，呼吸比开始时细了没有。细了，就是第一转的苗。'},
+    3:{pts:['住炁是“呼尽而住”，不是吸满硬顶。','先候神安和，再住炁——顺序反了就是憋气。','第一层应是遍身微热，不是汗出。'],act:'若要做住炁法，先只做三通，鸡鸣前后，呼尽即住，出微微、入绵绵。三通之后无论舒不舒服都停。'},
+    4:{pts:['下篇讲报功，不讲方法。','减功表扣的是“实功”，不是外加的罚。','最伤的不是罪，是日常：饮食、起居、言语、思虑。'],act:'照表自查一项：过去七日里，哪一条犯得最多？只记一项，不改全部。'},
+    5:{pts:['赞把全书压成韵语，核心是“不澄自皦，浊之不浑”。','“过贪者损，不足者均”是它给元道配的天道图景。','“三十五分，得一长存”存疑未解。'],act:'读到“不澄自皦”时停三秒：水不必去澄，静下来自清——这就是减息的全部道理。'}
+  };
+  const e = ends[c]; if(!e) return '';
+  return `<div class="box"><div class="box-h">本篇要点</div><div class="box-b"><ul>${e.pts.map(p=>`<li>${p}</li>`).join('')}</ul></div>
+    <div class="act" style="margin:0 16px 16px"><b>一句实操</b><p>${e.act}</p></div></div>${DIAG[c]||''}`;
+}
+
+const DIAG = {
+ 1:`<div class="box" style="margin-top:18px"><div class="box-h">图解 · 神炁精之链（上篇注文）</div><div class="box-b">
+   <div class="chain">
+     <div class="cn"><b>三元</b><span>三丹田中三元正炁</span></div><div class="cd"></div>
+     <div class="cn"><b>三一</b><span>三元凝而成三一</span></div><div class="cd"></div>
+     <div class="cn"><b>三魂</b><span>三一化而生三魂</span></div><div class="cd"></div>
+     <div class="cn"><b>万神</b><span>三魂变而都万神，即元道阳神</span></div>
+   </div>
+   <p class="small" style="margin:10px 0 0">注又串：神者炁也，炁者精也，精者道也，道者物也。故泄炁即散神——三不妄出。</p>
+   </div></div>`,
+ 2:`<div class="box" style="margin-top:18px"><div class="box-h">图解 · 六贼链（中篇注文）</div><div class="box-b">
+   <div class="chain">
+     <div class="cn"><b>心 · 妄生</b><span>念头先起</span></div><div class="cd"></div>
+     <div class="cn"><b>目 · 妄视</b><span>往外看</span></div><div class="cd"></div>
+     <div class="cn"><b>耳 · 妄听</b><span>往外听</span></div><div class="cd"></div>
+     <div class="cn"><b>鼻 · 妄香</b><span>逐气味</span></div><div class="cd"></div>
+     <div class="cn"><b>口 · 妄言</b><span>逐言辞</span></div><div class="cd"></div>
+     <div class="cn"><b>舌 · 妄味</b><span>逐滋味</span></div><div class="cd"></div>
+     <div class="cn"><b>六情染</b><span>六根浊、六情染</span></div><div class="cd"></div>
+     <div class="cn"><b>与真道远</b><span>终不得归根</span></div>
+   </div>
+   </div></div>
+   <div class="box" style="margin-top:18px"><div class="box-h">图解 · 十月胎元（中篇注文）</div><div class="box-b">
+   <div class="chain small">
+     <div class="cn"><b>一月</b><span>胚</span></div><div class="cd"></div>
+     <div class="cn"><b>二月</b><span>胞</span></div><div class="cd"></div>
+     <div class="cn"><b>三月</b><span>胎形兆分，三魂降焉</span></div><div class="cd"></div>
+     <div class="cn"><b>四月</b><span>四神卫：青龙、白虎、朱雀、玄武</span></div><div class="cd"></div>
+     <div class="cn"><b>五月</b><span>五藏安镇</span></div><div class="cd"></div>
+     <div class="cn"><b>六月</b><span>六律，名六根</span></div><div class="cd"></div>
+     <div class="cn"><b>七月</b><span>生七魄</span></div><div class="cd"></div>
+     <div class="cn"><b>八月</b><span>八景见，和真八神</span></div><div class="cd"></div>
+     <div class="cn"><b>九月</b><span>安九宫，生九真</span></div><div class="cd"></div>
+     <div class="cn"><b>十月</b><span>成形，十天神降，元道炁全</span></div>
+   </div>
+   </div></div>`
+};
+
+function renderText(){
+  const ch = CH[cur.ch];
+  const segs = SEG.filter(s=>s.c===cur.ch);
+  const body = $('#chapBody');
+  body.classList.toggle('vert', !!pref.vert);
+  document.body.classList.toggle('nozhu', !pref.zhu);
+  body.innerHTML = `
+    <div class="chap-head">
+      <div class="big-seal">${ch.seal}</div>
+      <h2>${ch.name}</h2>
+      <span class="src">${ch.src}</span>
+    </div>
+    ${segs.map(segHTML).join('')}
+    ${chapEnd(cur.ch)}
+    <div class="chap-foot">
+      <button type="button" data-go="${cur.ch-1}" ${cur.ch===0?'disabled style="opacity:.35"':''}>← 上一篇</button>
+      <button type="button" data-go="${cur.ch+1}" ${cur.ch===CH.length-1?'disabled style="opacity:.35"':''}>下一篇 →</button>
+    </div>`;
+  $$('#chapBody .chap-foot button').forEach(b=>b.addEventListener('click',()=>{
+    const n = +b.dataset.go;
+    if(n>=0 && n<CH.length){ cur.ch=n; location.hash = '#/text?c='+n; }
+  }));
+  renderChapNav();
+}
+function renderChapNav(){
+  $('#chapNav').innerHTML = CH.map((ch,i)=>`<button type="button" data-c="${i}" class="${i===cur.ch?'on':''}"><em>0${i+1}</em><span>${ch.name}</span></button>`).join('');
+  $$('#chapNav button').forEach(b=>b.addEventListener('click',()=>{
+    cur.ch = +b.dataset.c; location.hash = '#/text?c='+cur.ch;
+  }));
+}
+function focusSeg(no){
+  const el = document.getElementById('seg-'+no);
+  if(!el) return;
+  el.scrollIntoView({block:'center',behavior:'smooth'});
+  el.classList.add('focus'); setTimeout(()=>el.classList.remove('focus'),1800);
+}
+
+/* 检索 */
+function doSearch(q){
+  const box = $('#chapBody');
+  q = q.trim();
+  if(!q){ renderText(); return; }
+  const hits = SEG.filter(s=>(s.j+s.z+s.g).includes(q));
+  const mark = t => esc(t).split(esc(q)).join('<mark>'+esc(q)+'</mark>');
+  box.innerHTML = `<div class="chap-head"><div class="big-seal">检</div><h2>检索：${esc(q)}</h2><span class="src">${hits.length} 条</span></div>
+    ${hits.length?`<div class="sr-list">${hits.map(s=>{
+      const src = (s.j+' '+s.z+' '+s.g);
+      const i = src.indexOf(q);
+      const a = Math.max(0,i-28), b = Math.min(src.length, i+q.length+42);
+      const snip = (a>0?'…':'')+src.slice(a,b)+(b<src.length?'…':'');
+      return `<button class="sr-item" type="button" data-no="${s.no}" data-c="${s.c}">
+        <span class="sr-meta">${CH[s.c].name} · ${s.no}</span>
+        <span class="sr-txt">${mark(snip)}</span></button>`;
+    }).join('')}</div>`:'<p class="sr-empty">没有命中。试试“减息”“三转意”“死籍”“住炁”“一慎”。</p>'}`;
+  $$('#chapBody .sr-item').forEach(b=>b.addEventListener('click',()=>{
+    $('#qInput').value='';
+    cur.ch = +b.dataset.c;
+    location.hash = '#/text?c='+cur.ch+'&s='+b.dataset.no;
+  }));
+}
+
+/* =========================================================
+   实操页：三转意 + 日期推算 + 息数
+   ========================================================= */
+const TURNS = [
+  {d:'第一转 · 一百日', h:'有事可止，无事可减',
+   p:'不要求你做到什么，只要求闲下来就减一点。忙的时候停，不算破。',
+   e:'验：尘虑自减，虚澹日增 —— 小功成'},
+  {d:'第二转 · 二百日', h:'忽忽自止',
+   p:'息自己停一下，不是你压出来的。此时不食五谷、不嗜五味而不觉大饥渴。',
+   e:'验：中功成，永无饥渴'},
+  {d:'第三转 · 三百日', h:'兀然自住',
+   p:'元炁自己站住。饥渴不至，寒暑不侵，旧籍上你的名字不再作数。',
+   e:'验：大功成，死籍永除'}
+];
+function renderTurns(){ const el=$('#turns'); if(!el) return; el.innerHTML = TURNS.map((t,i)=>`<div class="turn" data-t="${i}">
+  <div class="d">${t.d}</div><h4>${t.h}</h4><p>${t.p}</p><div class="eff">${t.e}</div></div>`).join(''); }
+
+function daysBetween(a,b){
+  const A = new Date(a+'T00:00:00'), B = new Date(b+'T00:00:00');
+  return Math.round((B-A)/86400000);
+}
+function fmt(d){
+  const x = new Date(d.getTime());
+  return (x.getMonth()+1)+'月'+x.getDate()+'日';
+}
+function renderProgress(){
+  const startVal = $('#startDate').value;
+  if(!startVal){ $('#pRes').textContent=''; return; }
+  store.set(KEY.start, startVal);
+  const n = daysBetween(startVal, todayStr()) + 1; // 起修当日为第 1 日
+  const pct = Math.max(0, Math.min(1, n/300));
+  $('#pFill').style.width = (pct*100)+'%';
+  const s = new Date(startVal+'T00:00:00');
+  const at = k => fmt(new Date(s.getTime() + (k-1)*86400000));
+  $$('.stair .st').forEach((el,i)=>{
+    const lo = i*100+1, hi = (i+1)*100;
+    el.classList.toggle('on', n>=lo && n<=hi);
+  });
+  if(n<1){
+    $('#pRes').innerHTML = `起修日在未来。到那天开始算第 <b>1</b> 日。`;
+    return;
+  }
+  const turn = n<=100?1:(n<=200?2:(n<=300?3:4));
+  let txt;
+  if(turn<=3){
+    const hi = turn*100;
+    txt = `今天是第 <b>${n}</b> 日，处第 <b>${turn}</b> 转，距第 ${hi} 日还有 <b>${hi-n}</b> 日。`;
+  }else{
+    txt = `今天是第 <b>${n}</b> 日。三转已满（第 300 日为 ${at(300)}），此后书里只剩一句：慎其休止。`;
+  }
+  txt += `<br><span class="small" style="color:var(--ink-3)">三转日：${at(100)} · ${at(200)} · ${at(300)}</span>`;
+  $('#pRes').innerHTML = txt;
+}
+function initProgress(){
+  const saved = store.get(KEY.start, todayStr());
+  $('#startDate').value = saved || todayStr();
+  $('#startDate').addEventListener('change', renderProgress);
+  $('#pReset').addEventListener('click', ()=>{ $('#startDate').value = todayStr(); renderProgress(); });
+  renderProgress();
+}
+
+function renderBreath(){
+  const pm = parseFloat($('#brMin').value);
+  const out = $('#brOut');
+  if(!pm || pm<=0 || pm>60){ out.innerHTML='请输入 1–60 之间的数。'; return; }
+  const perDay = Math.round(pm*1440);
+  const ratio = perDay/15000;
+  let verdict;
+  if(ratio>1.6) verdict = '远高于注文所记的入静息数——这还是日常状态，不是坐中的息。';
+  else if(ratio>1.15) verdict = '略高于一万五千息。先别急着减，把坐的时间拉长，息会自己下来。';
+  else if(ratio>0.85) verdict = '与注文所记的一万五千息相当，已是久坐入静的频率。';
+  else verdict = '低于一万五千息。注文说的“减半息”就在这个方向，但它是自然到的，不是压到的。';
+  const fill = Math.min(100, ratio*100);
+  out.innerHTML = `
+    <div class="bars-h">
+      <div class="br"><span>你的昼夜息数</span><div class="track"><div class="fill" style="width:${fill}%"></div></div><span class="v">${perDay.toLocaleString()}</span></div>
+      <div class="br ref"><span>注文所记</span><div class="track"><div class="fill" style="width:100%"></div></div><span class="v">15,000</span></div>
+    </div>
+    <p class="small" style="margin:8px 0 0">昼夜约 <b>${perDay.toLocaleString()}</b> 息　＝　一万五千息的 <b>${ratio.toFixed(2)}</b> 倍。<span style="color:var(--ink-3)">${verdict}</span></p>`;
+}
+
+/* =========================================================
+   日课：计时、记录
+   ========================================================= */
+const timer = {mins:10, running:false, elapsed:0, tick:null, mood:''};
+const PRE = 90, POST = 90; // 前导、收功，秒
+
+function totalSec(){ return PRE + timer.mins*60 + POST; }
+function fmtClock(s){ return pad(Math.floor(s/60))+':'+pad(s%60); }
+function phaseOf(e){
+  if(e < PRE) return {k:'pre', label:'前导 · 梳头导引、呵吐浊炁', left:PRE-e};
+  if(e < PRE + timer.mins*60) return {k:'main', label:'减息 · 无思虑，心湛寂', left:PRE+timer.mins*60-e};
+  if(e < totalSec()) return {k:'post', label:'收功 · 搓手覆眼，缓起', left:totalSec()-e};
+  return {k:'done', label:'坐毕 · 记一笔', left:0};
+}
+function paintTimer(){
+  const total = totalSec();
+  const left = Math.max(0, total - timer.elapsed);
+  $('#clock').textContent = fmtClock(left);
+  const ph = phaseOf(timer.elapsed);
+  $('#stage').textContent = timer.running ? (ph.label + ' · 剩 ' + fmtClock(ph.left)) : (timer.elapsed>0 ? '已停 · 可记一笔' : '待坐 · 选一个时长');
+  if(ph.k==='done' && timer.running){ stopTimer(true); }
+}
+function startTimer(){
+  if(timer.running) return;
+  timer.running = true; timer.elapsed = 0;
+  $('#btnStart').disabled = true; $('#btnStop').disabled = false; $('#btnSave').disabled = true;
+  paintTimer();
+  timer.tick = setInterval(()=>{ timer.elapsed++; paintTimer(); },1000);
+}
+function stopTimer(auto){
+  timer.running = false;
+  clearInterval(timer.tick); timer.tick = null;
+  $('#btnStart').disabled = false; $('#btnStop').disabled = true;
+  $('#btnSave').disabled = timer.elapsed < 60;
+  $('#stage').textContent = auto ? '坐毕 · 记一笔' : '已停 · 可记一笔';
+  if(timer.elapsed<60 && !auto) $('#saveHint').textContent = '不足一分钟，不记';
+}
+function saveRec(){
+  const rec = store.get(KEY.log, []);
+  rec.push({d:todayStr(), min:Math.max(1,Math.round(timer.elapsed/60)), m:timer.mood||'未记', ts:Date.now()});
+  store.set(KEY.log, rec);
+  timer.elapsed = 0; timer.mood='';
+  $$('#mood button').forEach(b=>b.classList.remove('on'));
+  $('#saveHint').textContent = '已记下';
+  $('#btnSave').disabled = true; $('#clock').textContent='00:00'; $('#stage').textContent='待坐 · 选一个时长';
+  renderLog();
+  setTimeout(()=>{ $('#saveHint').textContent=''; },2400);
+}
+function renderLog(){
+  const rec = store.get(KEY.log, []);
+  const byDay = {};
+  rec.forEach(r=>{ byDay[r.d]=(byDay[r.d]||0)+r.min; });
+  const days = Object.keys(byDay).sort();
+  const totalMin = rec.reduce((a,b)=>a+b.min,0);
+  $('#stTotal').textContent = totalMin;
+  $('#stToday').textContent = byDay[todayStr()]||0;
+  $('#stCount').textContent = rec.length;
+  $('#stAvg').textContent = rec.length? Math.round(totalMin/rec.length) : 0;
+  // 连续天数：从今天或昨天往前数
+  let streak = 0;
+  let d = new Date();
+  if(!byDay[todayStr()]) d.setDate(d.getDate()-1);
+  while(byDay[ymd(d)]){ streak++; d.setDate(d.getDate()-1); }
+  $('#stStreak').textContent = streak;
+  // 柱状
+  const bars = [];
+  const max = Math.max(1, ...Object.values(byDay));
+  for(let i=29;i>=0;i--){
+    const dd = new Date(); dd.setDate(dd.getDate()-i);
+    const v = byDay[ymd(dd)]||0;
+    bars.push(`<i class="${v?'':'empty'}" style="height:${v?Math.max(6,Math.round(v/max*92)):2}px" title="${ymd(dd)} · ${v} 分"></i>`);
+  }
+  $('#bars').innerHTML = bars.join('');
+  const last = rec.slice(-8).reverse();
+  $('#recList').innerHTML = last.length
+    ? last.map(r=>`<div>${r.d} · ${r.min} 分 · ${r.m}</div>`).join('')
+    : '<div>还没有记录。今天坐一次，这里就会多一行。</div>';
+}
+function exportLog(){
+  const data = {log:store.get(KEY.log,[]), tally:store.get(KEY.tally,[])};
+  const blob = new Blob([JSON.stringify(data,null,2)],{type:'application/json'});
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = '元道日课-'+todayStr()+'.json';
+  a.click(); setTimeout(()=>URL.revokeObjectURL(a.href),1000);
+}
+
+/* 减功簿 */
+const TALLY_ITEMS = [
+  ['一大醉兼吐',365],['一小醉兼吐',60],['一大乏',30],['一犯欲',30],
+  ['一大嗔',20],['一劳',20],['一倦',20],['一惊',10],['一忿',10],
+  ['一哀',7],['一惧',7],['一饱',5],['一饥',5],['一烦',5],['一燥',5],
+  ['一大息',2],['一小乏',2]
+];
+function renderTally(){
+  const list = store.get(KEY.tally, []);
+  const sum = list.reduce((a,b)=>a+b.d,0);
+  $('#tallySum').textContent = sum;
+  $('#tallyLog').innerHTML = list.length
+    ? list.slice(-12).reverse().map(x=>`<div>${x.t} · ${x.n} · 减 ${x.d} 日</div>`).join('')
+    : '<div>簿上还空着。</div>';
+  const counts = {};
+  list.forEach(x=>{ counts[x.n]=(counts[x.n]||0)+1; });
+  const rows = TALLY_ITEMS.map(([n,d])=>({n,d,c:counts[n]||0,total:d*(counts[n]||0)}))
+    .sort((a,b)=> b.total-a.total || b.d-a.d);
+  const has = list.length>0;
+  $('#tallyBars').innerHTML = `
+    <p class="small" style="margin:12px 0 0">${has?'各条目累计（条长按“一年＝365 日”折算）':'条目基准轻重（未记；按条目天数折算，点选后出累计）'}</p>
+    <div class="bars-h">${rows.map(r=>{
+      const w = r.total>0 ? Math.max(3,Math.round(r.total/365*100)) : Math.max(3,Math.round(r.d/365*100));
+      const cls = r.total>0 ? 'fill' : 'fill base';
+      const v = r.total>0 ? `${r.total} 日 · ${r.c} 次` : `${r.d} 日 · 基准`;
+      return `<div class="br"><span>${r.n}</span><div class="track"><div class="${cls}" style="width:${w}%"></div></div><span class="v">${v}</span></div>`;
+    }).join('')}</div>`;
+}
+function initTally(){
+  $('#tally').innerHTML = TALLY_ITEMS.map(([n,d],i)=>`<button type="button" data-i="${i}"><span>${n}</span><i>−${d}</i></button>`).join('');
+  $$('#tally button').forEach(b=>b.addEventListener('click',()=>{
+    const [n,d] = TALLY_ITEMS[+b.dataset.i];
+    const list = store.get(KEY.tally, []);
+    list.push({n, d, t:todayStr()});
+    store.set(KEY.tally, list); renderTally();
+  }));
+  $('#tallyUndo').addEventListener('click',()=>{
+    const list = store.get(KEY.tally, []); list.pop(); store.set(KEY.tally, list); renderTally();
+  });
+  $('#tallyWipe').addEventListener('click',()=>{
+    if(confirm('清空功过簿？')){ store.set(KEY.tally, []); renderTally(); }
+  });
+  renderTally();
+}
+
+/* ===== 开屏：点击 / 触摸 / 按键可跳过，动画结束自动收起 ===== */
+(function(){
+  var el=document.getElementById("splash"); if(!el) return;
+  var gone=false;
+  function off(){ if(gone) return; gone=true;
+    el.style.animation="none"; el.style.transition="opacity .35s ease"; el.style.opacity="0";
+    setTimeout(function(){ el.classList.add("done"); if(el.parentNode) el.parentNode.removeChild(el); }, 380);
+  }
+  el.addEventListener("click", off);
+  el.addEventListener("touchend", off, {passive:true});
+  document.addEventListener("keydown", off);
+  el.addEventListener("animationend", function(e){
+    if(e.target!==el || gone) return; gone=true; el.classList.add("done");
+  });
+})();
+
+/* =========================================================
+   初始化
+   ========================================================= */
+function init(){
+  renderNav();
+  renderHomeSeals();
+  renderTurns();
+  initProgress();
+  renderBreath();
+
+  // 版式开关
+  $('#btnHoriz').addEventListener('click',()=>{ pref.vert=false; store.set(KEY.pref,pref);
+    $('#btnHoriz').classList.add('on'); $('#btnVert').classList.remove('on'); renderText(); });
+  $('#btnVert').addEventListener('click',()=>{ pref.vert=true; store.set(KEY.pref,pref);
+    $('#btnVert').classList.add('on'); $('#btnHoriz').classList.remove('on'); renderText(); });
+  $('#btnZhu').addEventListener('click',()=>{ pref.zhu=true; store.set(KEY.pref,pref);
+    $('#btnZhu').classList.add('on'); $('#btnJing').classList.remove('on'); document.body.classList.remove('nozhu'); });
+  $('#btnJing').addEventListener('click',()=>{ pref.zhu=false; store.set(KEY.pref,pref);
+    $('#btnJing').classList.add('on'); $('#btnZhu').classList.remove('on'); document.body.classList.add('nozhu'); });
+
+  // 检索
+  let qi;
+  $('#qInput').addEventListener('input', e=>{ clearTimeout(qi); const v=e.target.value; qi=setTimeout(()=>doSearch(v),220); });
+  $('#qClear').addEventListener('click',()=>{ $('#qInput').value=''; renderText(); });
+
+  // 计时
+  $('#pick').innerHTML = [5,10,15,20,30,45].map(m=>`<button type="button" data-m="${m}" class="${m===timer.mins?'on':''}">${m} 分</button>`).join('');
+  $$('#pick button').forEach(b=>b.addEventListener('click',()=>{
+    if(timer.running) return;
+    timer.mins = +b.dataset.m;
+    $$('#pick button').forEach(x=>x.classList.toggle('on', x===b));
+    $('#clock').textContent = fmtClock(totalSec());
+  }));
+  $('#clock').textContent = fmtClock(totalSec());
+  $('#btnStart').addEventListener('click', startTimer);
+  $('#btnStop').addEventListener('click', ()=>stopTimer(false));
+  $('#btnSave').addEventListener('click', saveRec);
+  $$('#mood button').forEach(b=>b.addEventListener('click',()=>{
+    timer.mood = b.dataset.m;
+    $$('#mood button').forEach(x=>x.classList.toggle('on', x===b));
+  }));
+  $('#btnExport').addEventListener('click', exportLog);
+  $('#btnWipe').addEventListener('click', ()=>{ if(confirm('清空全部日课记录？此操作不可恢复。')){ store.del(KEY.log); renderLog(); } });
+  renderLog();
+  initTally();
+
+  // 息数
+  $('#brGo').addEventListener('click', renderBreath);
+  $('#brMin').addEventListener('input', renderBreath);
+
+  // 启动路由
+  route();
+}
+document.addEventListener('DOMContentLoaded', init);
+</script>
+</body>
+</html>
