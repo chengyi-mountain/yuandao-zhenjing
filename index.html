@@ -317,6 +317,58 @@ body.nozhu .seg-text{border-left-color:rgba(163,58,43,.5)}
 .rate-grid em{font-style:normal;white-space:nowrap}
 .rate-grid b{color:var(--cin);font-weight:600;white-space:nowrap}
 
+/* ===== 分步动画 ===== */
+.anim{margin-top:18px;border:1px solid var(--rule);background:rgba(255,255,255,.3);padding:16px 18px}
+.anim-head{display:flex;align-items:baseline;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.anim-head h4{font-size:16px;margin:0}
+.anim-stage{position:relative;border:1px solid var(--rule);background:var(--paper-3);border-radius:4px;min-height:196px;display:grid;place-items:center;overflow:hidden}
+.anim-stage svg{width:100%;max-width:250px;height:auto;display:block}
+.anim-tabs{display:flex;gap:6px;flex-wrap:wrap;margin-top:12px}
+.anim-tabs button{all:unset;cursor:pointer;font-size:12.5px;padding:6px 10px;border:1px solid var(--rule);color:var(--ink-2)}
+.anim-tabs button.on{border-color:var(--cin);color:var(--cin);background:rgba(163,58,43,.06)}
+.anim-controls{display:flex;gap:10px;align-items:center;margin-top:4px;flex-wrap:wrap}
+.anim-controls label{font-size:12.5px;color:var(--ink-3);display:flex;gap:6px;align-items:center}
+.anim-caption{font-size:14px;color:var(--ink-2);line-height:1.8;margin-top:10px}
+.anim-caption b{color:var(--cin)}
+.anim .grid2{margin-top:12px}
+
+/* 气流与呼吸动画 */
+@keyframes qiOut{0%{transform:translateX(0) scale(.55);opacity:0}28%{opacity:.85}100%{transform:translateX(36px) scale(1.15);opacity:0}}
+@keyframes qiIn{0%{transform:translateX(0) scale(1.15);opacity:0}28%{opacity:.85}100%{transform:translateX(-36px) scale(.55);opacity:0}}
+@keyframes breathPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.05)}}
+@keyframes numFade{0%{opacity:0;transform:translateY(7px)}18%{opacity:1;transform:translateY(0)}82%{opacity:1}100%{opacity:0}}
+@keyframes floatY{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+@keyframes driftOut{0%{transform:translate(0,0) scale(.7);opacity:0}25%{opacity:.7}100%{transform:translate(26px,-18px) scale(1.1);opacity:0}}
+@keyframes driftFade{0%{opacity:.85}100%{opacity:0}}
+.qi{transform-box:fill-box;transform-origin:center}
+.qi-out{animation:qiOut 3.2s ease-in-out infinite}
+.qi-in{animation:qiIn 3.2s ease-in-out infinite}
+.breath-body{animation:breathPulse 3.2s ease-in-out infinite}
+.count-num{font-family:var(--serif);font-weight:900;fill:var(--cin);animation:numFade 3.2s ease-in-out infinite}
+.af-scene{display:none}
+.af-scene.on{display:block}
+.af-scene .float{animation:floatY 3s ease-in-out infinite}
+.thought{animation:driftFade 2.4s ease-in-out infinite}
+
+/* 呼吸透图舞台 */
+.breath-stage{position:relative;border:1px solid var(--rule);background:#26221C;border-radius:4px;overflow:hidden;margin-top:12px}
+.breath-stage img{display:block;width:100%;height:auto;opacity:.42;filter:brightness(.72) sepia(.18)}
+.breath-stage::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(30,26,20,.28),rgba(30,26,20,.52));pointer-events:none}
+.breath-stage svg{position:absolute;inset:0;width:100%;height:100%}
+.breath-rule{margin-top:12px;border:1px solid rgba(163,58,43,.25);background:rgba(163,58,43,.07);padding:11px 13px;font-size:14px;color:var(--ink-2);line-height:1.8}
+.breath-rule b{color:var(--cin)}
+.vid-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:14px}
+.vid{border:1px solid var(--rule);background:#26221C;border-radius:4px;overflow:hidden;margin:0}
+.vid video{display:block;width:100%;height:auto}
+.vid figcaption{padding:9px 11px;background:rgba(255,255,255,.06);color:var(--ink-2);font-size:13px;line-height:1.6}
+.vid figcaption b{display:block;font-size:12px;letter-spacing:.1em;color:var(--cin);margin-bottom:2px}
+.vid figcaption .note{color:var(--ink-3);font-size:12px}
+.dian{transform-box:fill-box;transform-origin:center;animation:dianPulse 3.2s ease-in-out infinite}
+@keyframes dianPulse{0%,100%{opacity:.85;transform:scale(1)}50%{opacity:1;transform:scale(1.1)}}
+@media (prefers-reduced-motion:reduce){
+  .qi-out,.qi-in,.breath-body,.count-num,.float,.af-scene .float,.dian{animation:none!important}
+}
+
 /* ===== 图解 ===== */
 .flow{display:flex;flex-wrap:wrap;align-items:stretch;margin-top:16px}
 .flow .fn{border:1px solid var(--rule);background:rgba(255,255,255,.32);padding:12px 14px;min-width:120px;flex:1;min-width:130px}
@@ -432,6 +484,7 @@ body.nozhu .seg-text{border-left-color:rgba(163,58,43,.5)}
   .step{grid-template-columns:1fr;gap:8px}
   .step .num{padding-top:0}
   .step .grid2{grid-template-columns:1fr}
+  .vid-grid{grid-template-columns:1fr}
   .turns{grid-template-columns:1fr}
   .timer-grid{grid-template-columns:1fr}
   .rings{grid-template-columns:repeat(3,1fr)}
@@ -727,6 +780,86 @@ body.nozhu .seg-text{border-left-color:rgba(163,58,43,.5)}
           <div class="tl-item"><b>四 · 减</b><h4>无思虑，心湛寂至微</h4><p>“自然喘息微而其息自减。”这一步没有操作，只有等待：息是自己减的。</p></div>
           <div class="tl-item"><b>五 · 收</b><h4>减至半息，再减至无息</h4><p>“减至半息增半寿，减至无息，元道之功成矣。”收功不必急起，先动指腕、搓手覆眼。</p></div>
         </div>
+        <div class="anim" id="animFlow">
+          <div class="anim-head">
+            <h4>一坐程序 · 分步演示</h4>
+            <div class="anim-controls">
+              <button class="btn ghost" id="afPrev" type="button">上一步</button>
+              <button class="btn ghost" id="afNext" type="button">下一步</button>
+              <label><input type="checkbox" id="afAuto" checked> 自动轮播</label>
+            </div>
+          </div>
+          <div class="anim-stage">
+            <svg viewBox="0 0 200 260" role="img" aria-label="一坐程序分步示意">
+              <defs>
+                <g id="figBody">
+                  <ellipse cx="100" cy="196" rx="66" ry="24" fill="#F0EDE2" stroke="#7C7B6C" stroke-width="1.6"/>
+                  <path d="M62 76 Q100 66 138 76 L126 126 Q124 152 114 180 L86 180 Q76 152 74 126 Z" fill="#F0EDE2" stroke="#7C7B6C" stroke-width="1.6"/>
+                  <path d="M64 86 Q62 126 80 178" fill="none" stroke="#7C7B6C" stroke-width="1.6"/>
+                  <path d="M136 86 Q138 126 120 178" fill="none" stroke="#7C7B6C" stroke-width="1.6"/>
+                  <rect x="94" y="50" width="12" height="10" fill="#F0EDE2" stroke="#7C7B6C" stroke-width="1.4"/>
+                  <circle cx="100" cy="32" r="19" fill="#F0EDE2" stroke="#7C7B6C" stroke-width="1.6"/>
+                  <line x1="100" y1="48" x2="100" y2="160" stroke="#A33A2B" stroke-width="1" stroke-dasharray="3 3" opacity=".5"/>
+                  <circle cx="100" cy="32" r="4.5" fill="#A33A2B"/>
+                  <circle cx="100" cy="100" r="4.5" fill="#A33A2B"/>
+                  <circle cx="100" cy="150" r="4.5" fill="#A33A2B"/>
+                </g>
+              </defs>
+              <use href="#figBody"/>
+              <g class="af-scene on" data-i="0">
+                <g class="float" stroke="#8C6C36" fill="none" stroke-width="1.5" stroke-linecap="round">
+                  <path d="M82 72 Q76 44 94 30"/>
+                  <path d="M118 72 Q124 44 106 30"/>
+                </g>
+              </g>
+              <g class="af-scene" data-i="1">
+                <g stroke="#7C7B6C" fill="none" stroke-width="1.3" stroke-dasharray="3 3">
+                  <circle class="float" cx="142" cy="36" r="7"/>
+                  <circle class="float" cx="158" cy="28" r="5" style="animation-delay:.5s"/>
+                </g>
+              </g>
+              <g class="af-scene" data-i="2">
+                <g fill="#7C7B6C">
+                  <rect class="thought" x="76" y="12" width="6" height="6" rx="1"/>
+                  <rect class="thought" x="100" y="6" width="6" height="6" rx="1" style="animation-delay:.5s"/>
+                  <rect class="thought" x="122" y="14" width="6" height="6" rx="1" style="animation-delay:1s"/>
+                </g>
+              </g>
+              <g class="af-scene" data-i="3">
+                <g stroke="#A33A2B" fill="none" stroke-linecap="round">
+                  <path d="M78 132 h44" stroke-width="3" opacity=".7"/>
+                  <path d="M86 146 h28" stroke-width="2" opacity=".5"/>
+                  <path d="M92 158 h16" stroke-width="1.2" opacity=".35"/>
+                </g>
+              </g>
+              <g class="af-scene" data-i="4">
+                <g stroke="#8C6C36" fill="none" stroke-width="1.6" stroke-linecap="round">
+                  <path d="M84 30 q10 10 16 6"/>
+                  <path d="M116 30 q-10 10 -16 6"/>
+                </g>
+              </g>
+            </svg>
+          </div>
+          <div class="anim-tabs" id="afTabs"></div>
+          <p class="anim-caption" id="afCaption"></p>
+        </div>
+        <div class="anim" style="margin-top:14px">
+          <div class="anim-head"><h4>动作演示 · 真人分步</h4></div>
+          <div class="vid-grid">
+            <figure class="vid">
+              <video src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/UE1vbEjKNoz2HtxTQ6dctk7snZf" controls loop muted playsinline preload="metadata"></video>
+              <figcaption><b>梳头导引</b>对应第二步 · 引：十指插入发间，由前向后梳理头皮。</figcaption>
+            </figure>
+            <figure class="vid">
+              <video src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/WwuubVTZ3onRQPx6sNDc17UXnch" controls loop muted playsinline preload="metadata"></video>
+              <figcaption><b>吐浊</b>对应第三步 · 吐：闭口安坐，口微张轻呵出一缕淡薄呼气，随即合口。</figcaption>
+            </figure>
+            <figure class="vid">
+              <video src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/RzypbJkyQoGzDTxFpvQclW47nCn" controls loop muted playsinline preload="metadata"></video>
+              <figcaption><b>收功整理</b><span class="note">通行收功建议，非本经经文动作。</span>活动指腕、搓手覆眼，再缓缓起身。</figcaption>
+            </figure>
+          </div>
+        </div>
         <div class="grid2">
           <div class="card"><b>做对的样子</b><p>呼吸越来越细，细到自己听不见；心里没有“我在减息”这件事。坐完人清爽，不畏风。</p></div>
           <div class="card bad"><b>做错的样</b><p>数息数到紧张、憋住不吐、追求“无息”的境界；或一坐下就困，硬撑。前者伤神，后者是昏沉。</p></div>
@@ -750,12 +883,109 @@ body.nozhu .seg-text{border-left-color:rgba(163,58,43,.5)}
           <div class="card"><b>验</b><p>“炁初时则觉遍身微热，此是元炁充满四肢，盈溢百窍。”微热为第一层应，不是发热出汗。</p></div>
           <div class="card bad"><b>戒</b><p>“其慎者，吐引大奔。”最忌猛吐猛引；初学免不了，但要“慎之为妙”，不慎则内伤。</p></div>
         </div>
+        <div class="anim" id="animCount">
+          <div class="anim-head">
+            <h4>数息 · 便住：到底在做什么</h4>
+            <span class="small">循环演示</span>
+          </div>
+          <div class="anim-stage">
+            <svg viewBox="0 0 200 260" role="img" aria-label="数息便住示意：随息默数，呼尽自然停住">
+              <use href="#figBody"/>
+              <path d="M119 32 Q142 76 112 150" stroke="#8C6C36" stroke-width="1" stroke-dasharray="3 3" fill="none" opacity=".6"/>
+              <g class="qi-out" stroke="#A33A2B" stroke-width="1.6" fill="none" stroke-linecap="round">
+                <path d="M119 30 q12 2 18 0"/>
+                <path d="M119 40 q12 2 18 0"/>
+              </g>
+              <g class="qi-in" stroke="#8C6C36" stroke-width="1.6" fill="none" stroke-linecap="round">
+                <path d="M119 30 q-12 2 -18 0"/>
+                <path d="M119 40 q-12 2 -18 0"/>
+              </g>
+              <text class="count-num" id="countNum" x="162" y="120" font-size="28" text-anchor="middle">1</text>
+              <text x="100" y="242" font-size="11" fill="#7C7B6C" text-anchor="middle">随息默数 · 呼尽便住</text>
+            </svg>
+          </div>
+          <p class="anim-caption">原句“初可以鼻进，数息便住”：先用鼻息入手，<b>随呼吸默数</b>收住散乱念头；数到心息相依，呼尽时自然停住一拍，再自然重来。这里的“住”是<b>息尽自然停</b>，不是憋气，也不是把意念按住不动。</p>
+          <div class="grid2">
+            <div class="card"><b>做对的样子</b><p>数息只是跟着数一呼一吸；息越来越细，呼到尽处自然停住，松着等下一口再来。</p></div>
+            <div class="card bad"><b>容易做反</b><p>把“住”当成憋气硬顶，或把意念死死盯在一处；数息数到紧张、追求“无息”境界，都是伤神。</p></div>
+          </div>
+        </div>
         <p class="quoted">“每住息之时，须候常喘息，出了便住，此名外炁不忤。”（住气兼行气法）</p>
       </div>
     </div>
 
     <div class="step">
-      <div class="num">图 05</div>
+      <div class="num">息 05</div>
+      <div>
+        <h3>初学者怎么呼吸</h3>
+        <p>本经主法是鼻呼鼻吸的自然呼吸。下图两条线画出一吸一呼怎么走：吸气沉到下腹，呼气提到鼻出；三丹田是注文所立框架，坐姿为本站所标，经注未立特定手印。</p>
+        <div class="anim">
+          <div class="breath-stage">
+            <img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/Hd5KbWnXooOmCRxVNgHcYQqgnDg" alt="安坐人物">
+            <svg viewBox="0 0 1330 1773" role="img" aria-label="鼻息出入与三丹田透图">
+              <defs>
+                <radialGradient id="dian" cx="50%" cy="50%" r="50%">
+                  <stop offset="0%" stop-color="#F2B9A0" stop-opacity=".95"/>
+                  <stop offset="45%" stop-color="#A33A2B" stop-opacity=".7"/>
+                  <stop offset="100%" stop-color="#A33A2B" stop-opacity="0"/>
+                </radialGradient>
+              </defs>
+              <line x1="650" y1="350" x2="650" y2="1150" stroke="#8C6C36" stroke-width="3.5" stroke-dasharray="16 12" opacity=".45"/>
+              <!-- 吸气：鼻 → 炁海（右弯向下） -->
+              <path d="M688 430 Q800 790 672 1150" stroke="#8C6C36" stroke-width="2.5" stroke-dasharray="12 10" fill="none" opacity=".55"/>
+              <!-- 呼气：炁海 → 鼻（左弯向上） -->
+              <path d="M656 1150 Q540 790 640 430" stroke="#A33A2B" stroke-width="2.5" stroke-dasharray="12 10" fill="none" opacity=".45"/>
+              <g class="dian"><circle cx="650" cy="350" r="52" fill="url(#dian)"/><circle cx="650" cy="350" r="10" fill="#A33A2B"/></g>
+              <g class="dian"><circle cx="650" cy="800" r="52" fill="url(#dian)"/><circle cx="650" cy="800" r="10" fill="#A33A2B"/></g>
+              <g class="dian"><circle cx="650" cy="1150" r="52" fill="url(#dian)"/><circle cx="650" cy="1150" r="10" fill="#A33A2B"/></g>
+              <g>
+                <circle r="18" fill="#E8C98A" opacity=".3">
+                  <animateMotion dur="3.6s" repeatCount="indefinite" path="M688 430 Q800 790 672 1150"/>
+                </circle>
+                <circle r="8" fill="#F3E2B8">
+                  <animateMotion dur="3.6s" repeatCount="indefinite" path="M688 430 Q800 790 672 1150"/>
+                </circle>
+              </g>
+              <g>
+                <circle r="18" fill="#D98A76" opacity=".3">
+                  <animateMotion dur="3.6s" repeatCount="indefinite" path="M656 1150 Q540 790 640 430"/>
+                </circle>
+                <circle r="8" fill="#F0B4A4">
+                  <animateMotion dur="3.6s" repeatCount="indefinite" path="M656 1150 Q540 790 640 430"/>
+                </circle>
+              </g>
+              <polygon points="755,786 746,803 764,803" fill="#E8C98A"/>
+              <polygon points="585,814 576,797 594,797" fill="#D98A76"/>
+              <text x="610" y="416" font-size="22" fill="#F0EDE2">鼻</text>
+              <g stroke="#8C6C36" stroke-width="1.2" opacity=".85">
+                <line x1="700" y1="350" x2="860" y2="350"/>
+                <line x1="700" y1="800" x2="860" y2="800"/>
+                <line x1="700" y1="1150" x2="860" y2="1150"/>
+              </g>
+              <text x="875" y="344" font-size="34" fill="#F0EDE2">泥丸</text>
+              <text x="875" y="380" font-size="22" fill="#C8A86A">上丹田 · 在头</text>
+              <text x="875" y="794" font-size="34" fill="#F0EDE2">赤城</text>
+              <text x="875" y="830" font-size="22" fill="#C8A86A">中丹田 · 心宫</text>
+              <text x="875" y="1144" font-size="34" fill="#F0EDE2">炁海</text>
+              <text x="875" y="1180" font-size="22" fill="#C8A86A">下丹田 · 下腹</text>
+              <text x="118" y="756" font-size="26" fill="#E8C98A">吸气 ↓</text>
+              <text x="118" y="790" font-size="21" fill="#C8BFA6">鼻吸一口气，慢慢沉到下腹</text>
+              <text x="118" y="852" font-size="26" fill="#D98A76">呼气 ↑</text>
+              <text x="118" y="886" font-size="21" fill="#C8BFA6">气从下腹提起，由鼻轻呼出来</text>
+            </svg>
+          </div>
+          <div class="grid2">
+            <div class="card"><b>吸气 · 鼻入</b><p>鼻自然吸一口气，气缓缓沉向下腹（炁海）；入气要长、要绵绵，不挺胸耸肩。</p></div>
+            <div class="card"><b>呼气 · 鼻出</b><p>气从下腹上提，由鼻轻轻呼出；出气要细、要微微，不张口、不猛吐长呵。</p></div>
+          </div>
+          <div class="breath-rule"><b>要领：出微微，入绵绵。</b>呼尽时自然停住一拍，再自然重来——是息尽自停，不是吸满硬憋；胸闷、头胀、心悸就松开，改回自然呼吸。</div>
+          <p class="small" style="margin-top:10px">本经不讲身上搬运、导引、转圈、通周天、采药。这一口呼吸主要落到下腹炁海；泥丸、赤城是三丹田框架，不是呼吸经过处。安心、息减的差别在心里渐静、呼吸渐细，外在坐姿不变。</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="num">图 06</div>
       <div>
         <h3>三丹田与三全</h3>
         <p>注文把“三”落到身体上：上泥丸、中赤城、下炁海。这是注补的框架，经文本身没有三丹田之名。</p>
@@ -790,7 +1020,7 @@ body.nozhu .seg-text{border-left-color:rgba(163,58,43,.5)}
     </div>
 
     <div class="step">
-      <div class="num">算 06</div>
+      <div class="num">算 07</div>
       <div>
         <h3>一万五千息，是怎么算的</h3>
         <p>注文给了一个可核的数：“为人一昼一夜有一万五千息。”折算下来每分钟约 10.4 息，即一息近六秒——这比常人平躺的呼吸慢得多，说明它记的是久坐入静后的息数，不是白天的息数。</p>
@@ -814,7 +1044,7 @@ body.nozhu .seg-text{border-left-color:rgba(163,58,43,.5)}
     </div>
 
     <div class="step">
-      <div class="num">戒 07</div>
+      <div class="num">戒 08</div>
       <div>
         <h3>出偏与收手</h3>
         <p>这部经过于简省，几乎不谈偏差，只留下几句硬话。合起来是四条：</p>
@@ -829,7 +1059,7 @@ body.nozhu .seg-text{border-left-color:rgba(163,58,43,.5)}
     </div>
 
     <div class="step">
-      <div class="num">表 08</div>
+      <div class="num">表 09</div>
       <div>
         <h3>时间预算</h3>
         <table class="tbl">
@@ -980,7 +1210,7 @@ body.nozhu .seg-text{border-left-color:rgba(163,58,43,.5)}
   <div class="wrap">
     <div class="page-head">
       <p class="eyebrow">疑难</p>
-      <h1>十二条最常被问错的</h1>
+      <h1>常被问错的问题</h1>
       <p class="lead" style="margin-top:12px">有些问题原书答过，只是散在三篇里；有些它没答，我就直说没答，不替它补。</p>
     </div>
 
@@ -994,6 +1224,10 @@ body.nozhu .seg-text{border-left-color:rgba(163,58,43,.5)}
 
     <details class="faq-item"><summary>减息是不是憋气？</summary>
       <div class="ans">不是，而且原书明确反对。经说“从减息至无息”，注说“闭息之道至妙，寄意念神，冥然体道”——落点在“冥然”，不在“闭”。它骂得更狠的两句是“闭极口奔，此是伤神之本”“鼓腮强咽，当为求死之由”。判准很简单：<b>能不能松</b>。憋住的必紧，减下来的会松。<span class="chap-ref">上篇、中篇</span></div>
+    </details>
+
+    <details class="faq-item"><summary>呼吸是全用鼻子，还是口呼鼻吸？</summary>
+      <div class="ans">主法是鼻呼鼻吸的自然呼吸，不靠口。住炁法“初可以鼻進數息”，注“須候常喘息，出了便住”——就是平常那口自然喘息，呼尽再住，不是吸满硬憋。起坐时有一次轻呵吐浊：下篇功课“呵吐濁炁微微然”，口微开轻呵一口排宿滞，吐完回到鼻息；这不是口呼鼻吸的吐纳。“鼻引口吐”在上篇只被列为去寒热的旁法，紧接着闭炁、咽炁、行炁都划为“非養炁復元”；注文痛斥“鼓腮强咽”“閉極口奔”。要领是注文口诀“出微微，入綿綿”：出气细、入气长，忌猛吐猛引、硬憋硬咽。<span class="chap-ref">上篇、中篇、下篇、住气法</span></div>
     </details>
 
     <details class="faq-item"><summary>“一万五千息”是怎么算出来的？</summary>
@@ -1014,6 +1248,10 @@ body.nozhu .seg-text{border-left-color:rgba(163,58,43,.5)}
 
     <details class="faq-item"><summary>它和《太乙金华宗旨》有什么不同？</summary>
       <div class="ans">同属内修，下手处相反。《太乙金华宗旨》从“目”入手——垂帘、系心缘中、回光；这部经从“息”入手——减息、住炁。前者的核心判准是“止观是否同时成立”，后者只有一个判准：<b>息减了没有</b>。共同点是都不讲搬运、不讲采药、不设神祇。真要连着读，先读这部（更简），再读《太乙》（更细）。<span class="chap-ref">全书</span></div>
+    </details>
+
+    <details class="faq-item"><summary>这部的呼吸法，和《太乙金华宗旨》调息有什么不同？</summary>
+      <div class="ans">两家都用自然呼吸、都不搬运转河车，但对“息”的定位相反。《太乙》第四章“回光调息”把息当作<b>寄心的抓手</b>：存心听息、耳听无声，心息相依，对治昏沉散乱；息细是为了心定，久了“微者遽斷，真息現前”，落点在回光识心体——它明说“欲无息乎，不能无息”，不以把息减到无为目标。本经则把息当作<b>直接功法对象</b>：数息只是初学收心的方便，正经路线是息自减、半息、无息，“无息”本身就是功成指标；不做听息观心那套止观工夫。简而言之：《宗旨》借息安心、回光；本经由减息而至无息、至定。<span class="chap-ref">中篇、住气法；对照《太乙金华宗旨·回光调息》</span></div>
     </details>
 
     <details class="faq-item"><summary>要不要通周天、转河车、采药？</summary>
@@ -1683,6 +1921,47 @@ function renderBreath(){
 }
 
 /* =========================================================
+   分步动画：一坐程序 + 数息便住
+   ========================================================= */
+const reduceMotion = (typeof matchMedia!=='undefined') && matchMedia('(prefers-reduced-motion: reduce)').matches;
+const AF_STEPS = [
+  { t:'梳洗导引', d:'先梳头、摩掣四肢，把身体松开，气血和畅；不急着坐，先把身上弄松再谈息。' },
+  { t:'吐浊', d:'微微呵吐浊气，把前日宿滞吐出去；气要轻，不必猛吐。' },
+  { t:'安心', d:'坐到无思无虑，心量湛然。念头来了不追；这是安心，不是压念。' },
+  { t:'息自减', d:'息自然由粗转细，到半息、无息。是松到这一步，不是压到这一步。' },
+  { t:'收功', d:'动指腕、搓手、覆眼摩面，缓缓起身；不可久坐废养。' }
+];
+const af = { i:0, timer:null, auto:true };
+function afShow(i){
+  af.i = (i + AF_STEPS.length) % AF_STEPS.length;
+  $$('#animFlow .af-scene').forEach(s=>s.classList.toggle('on', +s.dataset.i===af.i));
+  $$('#afTabs button').forEach((b,idx)=>b.classList.toggle('on', idx===af.i));
+  $('#afCaption').innerHTML = `<b>${af.i+1}. ${AF_STEPS[af.i].t}</b>　${AF_STEPS[af.i].d}`;
+}
+function afAuto(){
+  if(af.timer){ clearInterval(af.timer); af.timer=null; }
+  if(af.auto && !reduceMotion){ af.timer = setInterval(()=>afShow(af.i+1), 3600); }
+}
+function initFlowAnim(){
+  const tabs = $('#afTabs');
+  if(!tabs) return;
+  tabs.innerHTML = AF_STEPS.map((s,i)=>`<button type="button" data-i="${i}">${i+1} ${s.t}</button>`).join('');
+  const setManual = i=>{ af.auto=false; $('#afAuto').checked=false; afShow(i); afAuto(); };
+  $$('#afTabs button').forEach(b=>b.addEventListener('click',()=>setManual(+b.dataset.i)));
+  $('#afPrev').addEventListener('click',()=>setManual(af.i-1));
+  $('#afNext').addEventListener('click',()=>setManual(af.i+1));
+  $('#afAuto').addEventListener('change',e=>{ af.auto=e.target.checked; afAuto(); });
+  af.auto = !reduceMotion;
+  $('#afAuto').checked = af.auto;
+  afShow(0); afAuto();
+}
+function initCountAnim(){
+  const el=$('#countNum'); if(!el || reduceMotion) return;
+  let n=1;
+  setInterval(()=>{ n=n%3+1; el.textContent=n; },3200);
+}
+
+/* =========================================================
    日课：计时、记录
    ========================================================= */
 const timer = {mins:10, running:false, elapsed:0, tick:null, mood:''};
@@ -1909,6 +2188,11 @@ function init(){
   // 息数
   $('#brGo').addEventListener('click', renderBreath);
   $('#brMin').addEventListener('input', renderBreath);
+
+  // 一坐程序分步动画
+  initFlowAnim();
+  // 数息默数轮换
+  initCountAnim();
 
   // 启动路由
   route();
